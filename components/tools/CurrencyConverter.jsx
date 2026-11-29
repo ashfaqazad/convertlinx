@@ -5,6 +5,8 @@ import { ArrowRightLeft, RefreshCw, Globe, ShieldCheck } from "lucide-react";
 import { ToolHero, ToolSections, CopyButton, Block } from "@/components/ToolSections";
 import { TOOL_CONTENT } from "@/lib/toolContent";
 import { CURRENCIES, PAIR_AMOUNTS, convertCurrency, formatMoney } from "@/lib/currencies";
+import CurrencyPairExtras from "@/components/CurrencyPairExtras";
+import { getCurrencyExtras } from "@/lib/currencyExtras";
 
 const PAIRS = [
   ["/usd-to-pkr", "USD to PKR"],
@@ -30,6 +32,11 @@ export default function CurrencyConverter({ seo, rates: data }) {
   const value = amount.trim() === "" ? NaN : Number(amount);
   const result = rates ? convertCurrency(value, from, to, rates) : null;
   const unit = rates ? convertCurrency(1, from, to, rates) : null;
+
+  const slug = seo.canonical.slice(1);
+  const extras = rates ? getCurrencyExtras(slug, rates, dateTime(data.updatedAt)) : null;
+  const baseContent = TOOL_CONTENT[slug];
+  const content = extras ? { ...baseContent, faqs: [...baseContent.faqs, ...extras.faqs] } : baseContent;
 
   const select = (label, current, onChange) => (
     <label className="block min-w-0">
@@ -110,7 +117,8 @@ export default function CurrencyConverter({ seo, rates: data }) {
           ...PAIRS.filter(([href]) => href !== seo.canonical),
           ["/unit-converter", "Unit Converter"],
         ]}
-        content={TOOL_CONTENT[seo.canonical.slice(1)]}
+        content={content}
+        afterFaq={extras && <CurrencyPairExtras data={extras} />}
         ctaTitle="Convert another amount"
         ctaText="Free, no signup. Check the final rate with your provider before you send money."
       >
