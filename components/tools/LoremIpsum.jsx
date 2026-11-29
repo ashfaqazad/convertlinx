@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import { Type, Copy, RefreshCw, AlignLeft, ChevronDown } from "lucide-react";
 import "@/styles/LoremIpsum.css";
 import Link from "next/link";
+import LoremExtras from "@/components/LoremExtras";
 
 // ── LOREM IPSUM DATA ──
 const WORDS = [
@@ -189,6 +190,18 @@ const faqs = [
   {
     q: "Does it work on mobile?",
     a: "Yes — works perfectly on iPhone, Android, tablets, and desktops. The layout adapts cleanly to any screen size.",
+  },
+  {
+    q: "How do I copy Lorem Ipsum text?",
+    a: "Press Copy to Clipboard under the generator, or use a one-click preset lower on this page, which generates the text and copies it in one step. Then paste it wherever you need it.",
+  },
+  {
+    q: "How do I get a 100 characters text?",
+    a: "Use the Copy 100 characters button, or select Characters in the generator and set the amount to 100. Spaces are included in the count.",
+  },
+  {
+    q: "How many paragraphs or words can I generate?",
+    a: "Up to 50 paragraphs, 100 sentences, 5,000 words or 20,000 characters at a time. Generate again if you need more.",
   },
 ];
 
@@ -883,6 +896,8 @@ export default function LoremIpsum({ seo }) {
             </div>
           </div>
         </section>
+
+        <LoremExtras generateWords={generateWords} generateCharacters={generateCharacters} />
 
         {/* ── BOTTOM CTA ── */}
         <section className="li-cta-section">
