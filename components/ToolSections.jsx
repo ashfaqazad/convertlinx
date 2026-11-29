@@ -91,7 +91,7 @@ export function Block({ title, children }) {
   );
 }
 
-export function ToolSections({ benefits, steps, related, content, ctaTitle, ctaText, children }) {
+export function ToolSections({ benefits, steps, related, content, ctaTitle, ctaText, children, afterFaq }) {
   const { sections, uses, who, features, faqs } = content;
 
   const faqSchema = {
@@ -195,6 +195,8 @@ export function ToolSections({ benefits, steps, related, content, ctaTitle, ctaT
           </div>
         </div>
       </section>
+
+      {afterFaq}
 
       <section className="uc-cta-section">
         <div className="max-w-xl mx-auto">
