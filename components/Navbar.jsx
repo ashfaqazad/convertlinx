@@ -5,7 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 import { ChevronDown, Menu, X, Search, Sun, Moon } from "lucide-react";
-import { textTools, imageTools, pdfTools } from "@/lib/navTools";
+import { textTools, mediaTools, calcTools, pdfTools } from "@/lib/navTools";
 
 const openSearch = () => window.dispatchEvent(new Event("clx:open-search"));
 
@@ -99,7 +99,7 @@ function DesktopDropdown({ label, accentFrom, accentTo, open, onOpen, onClose, o
       <button
         type="button"
         onClick={onClick}
-        className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
+        className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
           open
             ? "bg-slate-900/5 text-slate-900"
             : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
@@ -222,7 +222,7 @@ function LogoMark({ className = "h-9 w-9" }) {
 // ─────────────────────────────────────────
 
 export default function Navbar() {
-  const [open, setOpen]             = useState(null); // "text" | "image" | "pdf" | null
+  const [open, setOpen]             = useState(null); // "text" | "media" | "calc" | "pdf" | null
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled]     = useState(false);
   const pathname = usePathname();
@@ -251,7 +251,7 @@ export default function Navbar() {
   const toggle = (key) => setOpen((prev) => (prev === key ? null : key));
 
   const topLink = (href) =>
-    `rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
+    `whitespace-nowrap rounded-full px-2.5 xl:px-3.5 py-2 text-[14px] font-medium transition-colors duration-150 ${
       pathname === href
         ? "bg-indigo-50 text-indigo-700"
         : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
@@ -283,55 +283,43 @@ export default function Navbar() {
           </Link>
 
           {/* ── DESKTOP NAV ── */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
 
             <Link href="/" className={topLink("/")}>
               Home
             </Link>
 
-            {/* TEXT TOOLS — wide 6-col grid so all groups fit without a scrollbar */}
-            <DesktopDropdown
-              label="Text Tools"
-              accentFrom="#6366F1" accentTo="#A855F7"
-              open={open === "text"}
-              onOpen={() => setOpen("text")}
-              onClose={() => setOpen(null)}
-              onClick={() => toggle("text")}
-              wide
-              width="min(1120px, calc(100vw - 32px))"
-            >
-              <div className="p-4">
-                {textTools.map((section) => (
-                  <div key={section.group}>
-                    <SectionLabel>{section.group}</SectionLabel>
-                    <div className="grid grid-cols-6 gap-0.5">
-                      {section.tools.map((t) => (
-                        <ToolLink key={t.href} {...t} onClose={() => setOpen(null)} />
-                      ))}
+            {/* Tool menus: each group gets a label and a grid of links */}
+            {[
+              { key: "text", label: "Text Tools", groups: textTools, from: "#6366F1", to: "#A855F7", cols: "grid-cols-4", width: "min(860px, calc(100vw - 32px))" },
+              { key: "media", label: "Image & Media", groups: mediaTools, from: "#06B6D4", to: "#6366F1", cols: "grid-cols-6", width: "min(1120px, calc(100vw - 32px))" },
+              { key: "calc", label: "Calculators", groups: calcTools, from: "#15803D", to: "#0369A1", cols: "grid-cols-4", width: "min(860px, calc(100vw - 32px))" },
+            ].map((m) => (
+              <DesktopDropdown
+                key={m.key}
+                label={m.label}
+                accentFrom={m.from} accentTo={m.to}
+                open={open === m.key}
+                onOpen={() => setOpen(m.key)}
+                onClose={() => setOpen(null)}
+                onClick={() => toggle(m.key)}
+                wide
+                width={m.width}
+              >
+                <div className="p-4">
+                  {m.groups.map((section) => (
+                    <div key={section.group} className="mt-4 first:mt-0">
+                      <SectionLabel>{section.group}</SectionLabel>
+                      <div className={`grid ${m.cols} gap-0.5`}>
+                        {section.tools.map((t) => (
+                          <ToolLink key={t.href} {...t} onClose={() => setOpen(null)} />
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </DesktopDropdown>
-
-            {/* IMAGE TOOLS — width 380 to fit 2-col grid with 8 tools */}
-            <DesktopDropdown
-              label="Image Tools"
-              accentFrom="#06B6D4" accentTo="#6366F1"
-              open={open === "image"}
-              onOpen={() => setOpen("image")}
-              onClose={() => setOpen(null)}
-              onClick={() => toggle("image")}
-              width={380}
-            >
-              <div className="p-5">
-                <div className="grid grid-cols-2 gap-0.5">
-                  {imageTools.map((t) => (
-                    <ToolLink key={t.href} {...t} onClose={() => setOpen(null)} />
                   ))}
                 </div>
-              </div>
-            </DesktopDropdown>
+              </DesktopDropdown>
+            ))}
 
             {/* PDF TOOLS */}
             <DesktopDropdown
@@ -411,26 +399,24 @@ export default function Navbar() {
               Home
             </Link>
 
-            {/* Text Tools Mobile */}
-            <MobileGroup title="Text Tools" accentColor="#6366F1">
-              {textTools.map((section) => (
-                <div key={section.group} className="mb-2 mt-1">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 px-3 mb-1">
-                    {section.group}
-                  </p>
-                  {section.tools.map((t) => (
-                    <MobileToolLink key={t.href} {...t} onClose={() => setMobileOpen(false)} />
-                  ))}
-                </div>
-              ))}
-            </MobileGroup>
-
-            {/* Image Tools Mobile */}
-            <MobileGroup title="Image Tools" accentColor="#06B6D4">
-              {imageTools.map((t) => (
-                <MobileToolLink key={t.href} {...t} onClose={() => setMobileOpen(false)} />
-              ))}
-            </MobileGroup>
+            {[
+              ["Text Tools", "#6366F1", textTools],
+              ["Image & Media", "#06B6D4", mediaTools],
+              ["Calculators", "#15803D", calcTools],
+            ].map(([title, accent, groups]) => (
+              <MobileGroup key={title} title={title} accentColor={accent}>
+                {groups.map((section) => (
+                  <div key={section.group} className="mb-2 mt-1">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 px-3 mb-1">
+                      {section.group}
+                    </p>
+                    {section.tools.map((t) => (
+                      <MobileToolLink key={t.href} {...t} onClose={() => setMobileOpen(false)} />
+                    ))}
+                  </div>
+                ))}
+              </MobileGroup>
+            ))}
 
             {/* PDF Tools Mobile */}
             <MobileGroup title="PDF Tools" accentColor="#EF4444">
