@@ -232,15 +232,15 @@ function MobileBottomNav() {
   );
 }
 
-export default function SiteChrome({ lightPaths = [] }) {
+export default function SiteChrome({ trueColorPaths = [] }) {
   const pathname = usePathname();
 
   useEffect(() => {
     if (!pathname) return;
     rememberTool(pathname);
-    /* pages that keep a light body in dark mode (see lib/darkScope.js) */
-    document.documentElement.toggleAttribute("data-clx-light", lightPaths.includes(pathname));
-  }, [pathname, lightPaths]);
+    /* image/colour tools use true-colour dark CSS instead of the filter (lib/darkScope.js) */
+    document.documentElement.toggleAttribute("data-clx-true-colors", trueColorPaths.includes(pathname));
+  }, [pathname, trueColorPaths]);
 
   return (
     <>

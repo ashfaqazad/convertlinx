@@ -1,9 +1,10 @@
 import "./globals.css";
 import "@/styles/theme.css";
+import "@/styles/dark-true-colors.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
-import { lightPaths } from "@/lib/darkScope";
+import { trueColorPaths } from "@/lib/darkScope";
 import Script from "next/script";
 import { Plus_Jakarta_Sans, DM_Serif_Display, Fraunces, Sora, JetBrains_Mono } from "next/font/google";
 
@@ -179,8 +180,8 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html:
               "try{var d=document.documentElement;if(localStorage.getItem('clx-theme')==='dark')d.classList.add('dark');if(" +
-              JSON.stringify(lightPaths) +
-              ".indexOf(location.pathname.replace(/\\/$/,''))>-1)d.setAttribute('data-clx-light','')}catch(e){}",
+              JSON.stringify(trueColorPaths) +
+              ".indexOf(location.pathname.replace(/\\/$/,''))>-1)d.setAttribute('data-clx-true-colors','')}catch(e){}",
           }}
         />
 
@@ -203,7 +204,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="grow">{children}</main>
         <Footer />
-        <SiteChrome lightPaths={lightPaths} />
+        <SiteChrome trueColorPaths={trueColorPaths} />
 
 
         {/* ================= Google Analytics GA4 - convertlinx.com ================= */}
