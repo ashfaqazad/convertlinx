@@ -191,28 +191,32 @@ function MobileToolLink({ href, icon: Icon, color, label, external, onClose }) {
 // LOGO MARK — two arrows = "convert"
 // ─────────────────────────────────────────
 
-function LogoMark({ className = "h-9 w-9" }) {
+function LogoMark({ className = "h-10 w-10" }) {
+  // Brand mark "C·X": vector copy of the ConvertLinx logo, sharp at any size (also in /public/logo.svg)
   return (
-    <svg
-      viewBox="0 0 36 36"
-      className={className}
-      role="img"
-      aria-label="ConvertLinx logo"
-    >
+    <svg viewBox="0 0 512 512" className={className} role="img" aria-label="ConvertLinx logo">
       <defs>
-        <linearGradient id="clx-logo-bg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#6366F1" />
-          <stop offset="1" stopColor="#8B5CF6" />
+        <radialGradient id="clx-logo-bg" cx="50%" cy="38%" r="65%">
+          <stop offset="0" stopColor="#13203F" />
+          <stop offset="1" stopColor="#070E1F" />
+        </radialGradient>
+        <linearGradient id="clx-logo-c" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4FD1FF" />
+          <stop offset="1" stopColor="#0A84F0" />
         </linearGradient>
+        <filter id="clx-logo-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="10" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
       </defs>
-      <rect width="36" height="36" rx="10" fill="url(#clx-logo-bg)" />
-      <rect x="0.5" y="0.5" width="35" height="35" rx="9.5" fill="none" stroke="#fff" strokeOpacity="0.25" />
-      {/* top arrow → */}
-      <path d="M9 14h15" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M20 9.5 25.5 14 20 18.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      {/* bottom arrow ← (softer) */}
-      <path d="M27 23H12" stroke="#fff" strokeOpacity="0.8" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M16 18.5 10.5 23 16 27.5" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="256" cy="256" r="252" fill="url(#clx-logo-bg)" />
+      <circle cx="256" cy="256" r="238" fill="none" stroke="#1E6FD9" strokeOpacity="0.55" strokeWidth="3" />
+      <path d="M 199 191 A 88 88 0 1 0 199 321" fill="none" stroke="url(#clx-logo-c)" strokeWidth="46" strokeLinecap="round" filter="url(#clx-logo-glow)" />
+      <circle cx="250" cy="256" r="13" fill="#1AA3FF" filter="url(#clx-logo-glow)" />
+      <g stroke="#F3F5F8" strokeWidth="40" strokeLinecap="round">
+        <path d="M 292 178 L 388 334" />
+        <path d="M 388 178 L 292 334" />
+      </g>
     </svg>
   );
 }
@@ -275,8 +279,8 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <LogoMark className="h-9 w-9 drop-shadow-[0_4px_10px_rgba(99,102,241,0.35)]" />
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 lg:gap-2 xl:gap-2.5 lg:mr-2 xl:mr-0">
+            <LogoMark className="h-10 w-10 lg:h-9 lg:w-9 xl:h-10 xl:w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(10,132,240,0.35)]" />
             <span className="text-xl font-extrabold tracking-tight text-slate-900">
               Convert<span className="text-indigo-500">Linx</span>
             </span>
