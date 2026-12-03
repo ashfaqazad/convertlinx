@@ -115,6 +115,7 @@ export default function CurrencyConverter({ seo, rates: data }) {
         related={[
           ...(pair ? [["/currency-converter", "Currency Converter"]] : []),
           ...PAIRS.filter(([href]) => href !== seo.canonical),
+          ["/dollar-rate-comparison", "Dollar Rate Comparison"],
           ["/unit-converter", "Unit Converter"],
         ]}
         content={content}

@@ -45,6 +45,9 @@ const toolMap = {
   'age-calculator':          dynamic(() => import('@/components/tools/AgeCalculator')),
   'percentage-calculator':   dynamic(() => import('@/components/tools/PercentageCalculator')),
   'format-converter':        dynamic(() => import('@/components/tools/FormatConverter')),
+  'youtube-money-calculator': dynamic(() => import('@/components/tools/YoutubeMoneyCalculator')),
+  'invoice-generator':       dynamic(() => import('@/components/tools/InvoiceGenerator')),
+  'dollar-rate-comparison':  dynamic(() => import('@/components/tools/DollarRateComparison')),
 
 }
 

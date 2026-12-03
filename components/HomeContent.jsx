@@ -36,6 +36,9 @@ import {
   ShieldCheck,
   Clock,
   X,
+  BadgeDollarSign,
+  ReceiptText,
+  Scale,
 } from "lucide-react";
 import { findTool } from "@/lib/navTools";
 import { readRecent, RECENT_KEY } from "@/components/SiteChrome";
@@ -800,6 +803,33 @@ export default function HomeContent() {
       link: "/percentage-calculator",
       icon: <Percent className="w-7 h-7" />,
       accent: "#6D28D9",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "YouTube Money Calculator",
+      desc: "Estimate YouTube earnings from views, niche and audience country.",
+      link: "/youtube-money-calculator",
+      icon: <BadgeDollarSign className="w-7 h-7" />,
+      accent: "#DC2626",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "Invoice Generator",
+      desc: "Make a professional PDF invoice with your logo, tax and totals.",
+      link: "/invoice-generator",
+      icon: <ReceiptText className="w-7 h-7" />,
+      accent: "#4338CA",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "Dollar Rate Comparison",
+      desc: "Payoneer vs Wise vs bank: see which pays the most rupees.",
+      link: "/dollar-rate-comparison",
+      icon: <Scale className="w-7 h-7" />,
+      accent: "#15803D",
       tag: "New",
       cat: "utility",
     },

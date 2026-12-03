@@ -48,6 +48,9 @@ const LAST_MODIFIED = {
   "/blog/webp-avif-to-jpg-png-guide": "2026-11-28",
   "/age-calculator": "2026-11-28",
   "/percentage-calculator": "2026-11-28",
+  "/youtube-money-calculator": "2026-12-03",
+  "/invoice-generator": "2026-12-03",
+  "/dollar-rate-comparison": "2026-12-03",
   "/blog/how-to-calculate-age-and-percentage": "2026-11-28",
   "/hijri-date-converter": "2026-11-28",
   "/today-islamic-date": "2026-11-28",
@@ -174,6 +177,11 @@ export default function sitemap() {
     // Calculators
     "/age-calculator",
     "/percentage-calculator",
+
+    // Money tools
+    "/youtube-money-calculator",
+    "/invoice-generator",
+    "/dollar-rate-comparison",
   ].map((url) => ({
     url,
     changeFrequency: "monthly",

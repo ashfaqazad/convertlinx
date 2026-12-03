@@ -57,7 +57,10 @@ const BASE_TOOLS = new Set([
   "age-calculator",
   "percentage-calculator",
   "format-converter",
-  
+  "youtube-money-calculator",
+  "invoice-generator",
+  "dollar-rate-comparison",
+
 ]);
 
 // Refreshed hourly, so the server-rendered "today" page does not stay on the build date
@@ -69,7 +72,8 @@ const getTodayInPakistan = unstable_cache(
 
 // Extra server data, fetched only for the tools that need it
 async function getToolProps(baseTool) {
-  if (baseTool === "currency-converter") return { rates: await getExchangeRates() };
+  if (baseTool === "currency-converter" || baseTool === "youtube-money-calculator" || baseTool === "dollar-rate-comparison")
+    return { rates: await getExchangeRates() };
   if (baseTool === "today-islamic-date") return { today: await getTodayInPakistan() };
   return {};
 }
