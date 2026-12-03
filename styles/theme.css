@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────────
+   Sitewide theme
+   Brand = purple/indigo. Actions (buttons that DO something) = amber.
+   Dark mode = html.dark (toggle in navbar, saved in localStorage).
+   ───────────────────────────────────────────── */
+
+:root {
+  --clx-amber: #FBBF24;
+  --clx-amber-hover: #FCD34D;
+  --clx-amber-ink: #042F2E;
+}
+
+/* ── Navbar action pieces ── */
+.clx-nav-cta {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--clx-amber);
+  color: var(--clx-amber-ink);
+  box-shadow: 0 6px 16px -6px rgba(251, 191, 36, 0.6);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.clx-nav-cta:hover,
+.clx-nav-cta.is-current {
+  background: var(--clx-amber-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(251, 191, 36, 0.7);
+}
+
+.clx-nav-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.7);
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.clx-nav-search:hover { border-color: #a5b4fc; color: #4f46e5; }
+.clx-nav-search kbd {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+@media (max-width: 1279px) {
+  .clx-nav-search span,
+  .clx-nav-search kbd { display: none; }
+  .clx-nav-search { width: 36px; padding: 0; justify-content: center; }
+}
+
+.clx-nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.clx-nav-icon-btn:hover { background: rgba(15, 23, 42, 0.05); color: #0f172a; }
+
+/* ─────────────────────────────────────────────
+   DARK MODE
+   Navbar, footer, search and home page are themed by hand.
+   Other pages use the colour-flip filter below, except image/colour
+   tools (lib/darkScope.js) whose body stays light so colours stay true.
+   ───────────────────────────────────────────── */
+html.dark { color-scheme: dark; }
+
+html.dark body { background: #0b1120 !important; color: #cbd5e1; }
+
+/* Tool, blog and info pages each have their own light stylesheet (40+ files).
+   Instead of re-theming every file, dark mode flips their colours with a filter
+   and flips media/colour previews back so photos, canvases and swatches keep
+   their real colours. The home page is themed by hand (HomeContent.css). */
+html.dark:not([data-clx-light]) body > main > :not(.home-page) {
+  /* invert, then soften pure black/white a little */
+  filter: invert(1) hue-rotate(180deg) contrast(0.88);
+}
+html.dark:not([data-clx-light]) body > main > :not(.home-page) :is(img, video, canvas, picture, iframe, embed, object, input[type="color"], [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) {
+  /* flip media back (close to original; vivid colours shift slightly,
+     which is why colour/image tools are excluded via data-clx-light) */
+  filter: contrast(1.13636) hue-rotate(180deg) invert(1);
+}
+/* don't double-flip things nested inside an element that was already flipped back */
+html.dark:not([data-clx-light]) body > main > :not(.home-page) :is(img, video, canvas, picture, iframe, [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) :is(img, video, canvas, picture, iframe, [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) {
+  filter: none;
+}
+
+/* ── navbar ── */
+html.dark .clx-nav { background: rgba(11, 17, 32, 0.78) !important; border-color: #1f2937 !important; }
+html.dark .clx-nav .text-slate-600 { color: #cbd5e1 !important; }
+html.dark .clx-nav .bg-indigo-50 { background: rgba(99, 102, 241, 0.2) !important; color: #c7d2fe !important; }
+html.dark .clx-nav [class*="bg-white/[0.97]"] { background: #111827 !important; border-color: #1f2937 !important; }
+html.dark .clx-nav-mobile { background: #0b1120 !important; }
+html.dark .clx-nav-search { background: #111827; border-color: #334155; color: #94a3b8; }
+html.dark .clx-nav-search kbd { background: #1f2937; color: #cbd5e1; }
+html.dark .clx-nav-icon-btn { color: #cbd5e1; }
+html.dark .clx-nav-icon-btn:hover { background: rgba(148, 163, 184, 0.12); color: #fff; }
+html.dark .clx-nav .text-gray-700,
+html.dark .clx-nav .text-gray-800,
+html.dark .clx-nav .text-slate-800 { color: #e2e8f0 !important; }
+html.dark .clx-nav .group:hover .group-hover\:text-gray-900 { color: #fff !important; }
+html.dark .clx-nav .hover\:bg-slate-900\/\[0\.04\]:hover,
+html.dark .clx-nav .hover\:bg-gray-50:hover,
+html.dark .clx-nav .hover\:bg-slate-900\/5:hover { background-color: rgba(148, 163, 184, 0.1) !important; }
+html.dark .clx-nav .bg-red-50 { background: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+html.dark .clx-nav .text-slate-900 { color: #f8fafc !important; }
+
+/* light-bodied tool pages in dark mode: soft frame so the switch isn't harsh */
+html.dark[data-clx-light] body > main { background: #0b1120; }
+
+/* ── Related tools row (components/RelatedStrip.jsx) ── */
+.clx-related { padding: 8px 24px 64px; }
+.clx-related-box {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.7);
+}
+.clx-related-title { font-size: 0.875rem; font-weight: 600; color: #334155; margin: 0 0 12px; }
+.clx-related-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.clx-related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.clx-related-chip:hover { border-color: #a5b4fc; transform: translateY(-1px); }

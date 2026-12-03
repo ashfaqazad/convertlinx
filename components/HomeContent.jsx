@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, Fragment } from "react";
+import { useState, useEffect, useRef, Fragment } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   QrCode,
@@ -29,7 +30,15 @@ import {
   Banknote,
   Cake,
   Percent,
+  Upload,
+  Wand2,
+  Download,
+  ShieldCheck,
+  Clock,
+  X,
 } from "lucide-react";
+import { findTool } from "@/lib/navTools";
+import { readRecent, RECENT_KEY } from "@/components/SiteChrome";
 import "@/styles/HomeContent.css";
 
 const JsonLd = ({ data }) => (
@@ -333,6 +342,21 @@ const categories = [
   { id: "utility", label: "Utility" },
 ];
 
+/* How many tools the "All tools" tab shows before "Show all tools" */
+const INITIAL_TOOLS = 12;
+
+/* Decorative QR pattern for the hero card (1 = dark module) */
+const QR_ROWS = [
+  "1111101",
+  "1000101",
+  "1011100",
+  "0010011",
+  "1101010",
+  "1000110",
+  "1110101",
+];
+const QR_CELLS = QR_ROWS.join("").split("");
+
 /* Hero quick chips */
 const heroChips = [
   "Signature Maker",
@@ -345,6 +369,29 @@ export default function HomeContent() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [activeCat, setActiveCat] = useState("all");
   const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [recent, setRecent] = useState([]);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [suggestIdx, setSuggestIdx] = useState(-1);
+  const searchRef = useRef(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    setRecent(readRecent());
+  }, []);
+
+  useEffect(() => {
+    const close = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) setSuggestOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+
+  const clearRecent = () => {
+    try { localStorage.removeItem(RECENT_KEY); } catch {}
+    setRecent([]);
+  };
 
   useEffect(() => {
     const handleScroll = () => setShowBackToTop(window.scrollY > 600);
@@ -803,6 +850,41 @@ export default function HomeContent() {
       ]
     : filtered;
 
+  /* collapsed = only the first INITIAL_TOOLS cards are visible (the rest stay in the HTML) */
+  const collapsed = showPopular && !showAll && visibleTools.length > INITIAL_TOOLS;
+  const catCount = (id) =>
+    id === "all" ? tools.length : tools.filter((t) => t.cat === id).length;
+
+  /* live suggestions under the hero search box */
+  const suggestions = q
+    ? tools
+        .filter((t) => `${t.title} ${t.desc} ${t.tag}`.toLowerCase().includes(q))
+        .sort(
+          (a, b) =>
+            Number(!a.title.toLowerCase().includes(q)) - Number(!b.title.toLowerCase().includes(q))
+        )
+        .slice(0, 6)
+    : [];
+
+  const onSearchKey = (e) => {
+    if (!suggestions.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSuggestOpen(true);
+      setSuggestIdx((i) => Math.min(i + 1, suggestions.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSuggestIdx((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter" && suggestIdx >= 0 && suggestOpen) {
+      e.preventDefault();
+      router.push(suggestions[suggestIdx].link);
+    } else if (e.key === "Escape") {
+      setSuggestOpen(false);
+    }
+  };
+
+  const recentTools = recent.map(findTool).filter(Boolean);
+
   return (
     <>
       <JsonLd data={faqSchema} />
@@ -810,9 +892,12 @@ export default function HomeContent() {
       <main className="home-page">
         {/* ── HERO ── */}
         <section className="home-hero">
-          <div className="home-hero-grid" />
-          <div className="home-hero-blob-1 home-float" />
-          <div className="home-hero-blob-2" style={{ animationDelay: "2s" }} />
+          {/* decorative layer clips itself, so the search suggestions can overflow the hero */}
+          <div className="home-hero-bg" aria-hidden="true">
+            <div className="home-hero-grid" />
+            <div className="home-hero-blob-1 home-float" />
+            <div className="home-hero-blob-2" style={{ animationDelay: "2s" }} />
+          </div>
 
           <div className="home-hero-inner">
             {/* Left: text */}
@@ -836,11 +921,13 @@ export default function HomeContent() {
               </p>
 
               {/* Search */}
+              <div className="home-search-wrap" ref={searchRef}>
               <form
                 className="home-search"
                 role="search"
                 onSubmit={(e) => {
                   e.preventDefault();
+                  setSuggestOpen(false);
                   setActiveCat("all");
                   scrollToTools();
                 }}
@@ -849,15 +936,55 @@ export default function HomeContent() {
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setSuggestOpen(true);
+                    setSuggestIdx(-1);
+                  }}
+                  onFocus={() => setSuggestOpen(true)}
+                  onKeyDown={onSearchKey}
                   placeholder="Search a tool, e.g. compress image"
                   aria-label="Search tools"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={suggestOpen && suggestions.length > 0}
+                  aria-controls="home-suggest"
                   autoComplete="off"
                 />
                 <button type="submit" className="home-search-btn">
                   Search
                 </button>
               </form>
+
+              {suggestOpen && q && (
+                <ul id="home-suggest" className="home-suggest" role="listbox">
+                  {suggestions.length === 0 && (
+                    <li className="home-suggest-empty">No tool found. Try “image” or “text”.</li>
+                  )}
+                  {suggestions.map((t, i) => (
+                    <li key={t.link} role="option" aria-selected={i === suggestIdx}>
+                      <Link
+                        href={t.link}
+                        className={`home-suggest-item${i === suggestIdx ? " is-active" : ""}`}
+                        onMouseEnter={() => setSuggestIdx(i)}
+                      >
+                        <span
+                          className="home-suggest-ico"
+                          style={{ background: `${t.accent}14`, color: t.accent }}
+                        >
+                          {t.icon}
+                        </span>
+                        <span className="home-suggest-text">
+                          <span className="home-suggest-title">{t.title}</span>
+                          <span className="home-suggest-desc">{t.desc}</span>
+                        </span>
+                        <span className="home-suggest-go" aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              </div>
 
               {/* Popular chips */}
               <div className="home-chips">
@@ -923,7 +1050,7 @@ export default function HomeContent() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M8 40 C 22 8, 34 8, 30 34 S 40 50, 52 24 S 66 18, 70 36 S 92 44, 104 22 S 120 14, 124 34 C 136 50, 160 14, 178 30 S 200 44, 212 26" />
+                  <path className="home-sign-path" pathLength="1" d="M8 40 C 22 8, 34 8, 30 34 S 40 50, 52 24 S 66 18, 70 36 S 92 44, 104 22 S 120 14, 124 34 C 136 50, 160 14, 178 30 S 200 44, 212 26" />
                 </svg>
               </div>
 
@@ -940,7 +1067,7 @@ export default function HomeContent() {
                     <p>JPG, PNG, WebP, GIF</p>
                   </div>
                 </div>
-                <div className="home-fmt-row">
+                <div className="home-fmt-row home-fmt-anim">
                   <span>JPG</span>
                   <b>→</b>
                   <span className="home-fmt-on">PNG</span>
@@ -960,7 +1087,15 @@ export default function HomeContent() {
                     <p>Links, WiFi, menus</p>
                   </div>
                 </div>
-                <div className="home-mini-qr" />
+                <div className="home-mini-qr">
+                  {QR_CELLS.map((c, i) => (
+                    <i
+                      key={i}
+                      className={c === "1" ? "on" : undefined}
+                      style={{ animationDelay: `${(i % 7) * 0.06 + Math.floor(i / 7) * 0.08}s` }}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -969,6 +1104,30 @@ export default function HomeContent() {
         {/* ── TOOLS GRID ── */}
         <section id="tools" className="home-section-alt home-tools-section">
           <div className="home-container">
+            {recentTools.length > 0 && (
+              <div className="home-recent">
+                <span className="home-recent-label">
+                  <Clock className="w-4 h-4" aria-hidden="true" /> Recently used
+                </span>
+                <div className="home-recent-list">
+                  {recentTools.map((t) => {
+                    const Icon = t.icon;
+                    return (
+                      <Link key={t.href} href={t.href} className="home-recent-item">
+                        <span style={{ color: t.color }}>
+                          <Icon size={15} />
+                        </span>
+                        {t.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+                <button type="button" className="home-recent-clear" onClick={clearRecent} aria-label="Clear recently used tools">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
             <div className="home-section-head">
               <h2 className="home-tools-title">All Tools</h2>
               <p className="home-section-sub">Pick one — done in seconds</p>
@@ -985,18 +1144,21 @@ export default function HomeContent() {
                   onClick={() => setActiveCat(c.id)}
                 >
                   {c.label}
+                  <span className="home-tab-count">{catCount(c.id)}</span>
                 </button>
               ))}
             </div>
 
-            <div className="home-tools-grid">
-              {visibleTools.map((tool) => {
+            <div className={`home-tools-grid${collapsed ? " is-collapsed" : ""}`}>
+              {visibleTools.map((tool, idx) => {
                 const isPopular = showPopular && popularLinks.includes(tool.link);
                 return (
                   <Link
                     key={tool.link}
                     href={tool.link}
-                    className={`home-tool-card${isPopular ? " is-popular" : ""}`}
+                    className={`home-tool-card${isPopular ? " is-popular" : ""}${
+                      idx >= INITIAL_TOOLS ? " is-extra" : ""
+                    }`}
                     style={{ "--accent": tool.accent }}
                   >
                     <div className="home-tool-top">
@@ -1040,6 +1202,50 @@ export default function HomeContent() {
                   No tool found. Try another word like “image” or “text”.
                 </div>
               )}
+            </div>
+
+            {showPopular && visibleTools.length > INITIAL_TOOLS && (
+              <div className="home-show-all">
+                <button
+                  type="button"
+                  className="home-show-all-btn"
+                  aria-expanded={!collapsed}
+                  onClick={() => {
+                    if (!collapsed) scrollToTools();
+                    setShowAll((v) => !v);
+                  }}
+                >
+                  {collapsed ? `Show all ${visibleTools.length} tools ↓` : "Show fewer tools ↑"}
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ── HOW IT WORKS (no headings: keeps the page's h1/h2 outline unchanged) ── */}
+        <section className="home-how" aria-label="How it works">
+          <div className="home-container">
+            <div className="home-how-head">
+              <span className="home-how-kicker">How it works</span>
+              <p className="home-how-title">Three steps. No signup.</p>
+            </div>
+            <ol className="home-how-steps">
+              {[
+                { icon: <Upload className="w-6 h-6" />, title: "Add your file", text: "Drop a file or type your text into the tool." },
+                { icon: <Wand2 className="w-6 h-6" />, title: "Convert", text: "Pick your options. The work happens right in your browser." },
+                { icon: <Download className="w-6 h-6" />, title: "Download", text: "Save the result in one click. No watermark." },
+              ].map((step, i) => (
+                <li key={step.title} className="home-how-step">
+                  <span className="home-how-num">{i + 1}</span>
+                  <span className="home-how-ico">{step.icon}</span>
+                  <strong className="home-how-step-title">{step.title}</strong>
+                  <span className="home-how-step-text">{step.text}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="home-how-badge">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              Your files never leave your browser
             </div>
           </div>
         </section>

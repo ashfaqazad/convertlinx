@@ -23,7 +23,7 @@ const Footer = () => {
 
             {/* ── Cross-linking Banner (PDFLinx Link) ── */}
             <div className="pt-3 border-t border-teal-900/60">
-              <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 MORE FREE TOOLS
               </span>
               <a
@@ -107,13 +107,13 @@ const Footer = () => {
 
         {/* ── Bottom Bar ── */}
         <div className="border-t pt-6 text-center" style={{ borderColor: 'rgba(45,212,191,0.15)' }}>
-          <p className="text-gray-500 text-sm">
+          <p className="text-slate-400 text-sm">
             © {year} ConvertLinx • All Rights Reserved • Made with ❤️ for people who hate slow, bloated tools
           </p>
-          <p className="text-gray-600 text-xs mt-2">
+          <p className="text-slate-400 text-xs mt-2">
             Free tools • No data stored • No tracking • Processed in your browser
           </p>
-<p className="text-gray-500 text-xs mt-2">
+<p className="text-slate-400 text-xs mt-2">
 <a href="https://github.com/ashfaqazad/convertlinx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition">⭐ Star ConvertLinx on GitHub</a>
 </p>
         </div>

@@ -5,13 +5,12 @@
    Accent: Amber → Orange (#F59E0B → #EA580C)
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .icp-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F5F3FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -121,7 +120,7 @@
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
 }
 .icp-preset-btn:hover {
   background: #FEF3C7;
@@ -139,7 +138,7 @@
   background: #FFFBEB;
   border: 1.5px solid #FCD34D;
   color: #1a1a2e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   text-align: center;
   transition: border-color 0.25s, box-shadow 0.25s;
@@ -161,7 +160,7 @@
   background: #FFFBEB;
   border: 1.5px solid #FCD34D;
   color: #1a1a2e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.25s, box-shadow 0.25s;
@@ -177,7 +176,7 @@
   background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
   box-shadow: 0 4px 15px rgba(245,158,11,0.35), 0 1px 3px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -199,7 +198,7 @@
   background: #FFFBEB;
   border: 1.5px solid #FCD34D;
   color: #92400E;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;

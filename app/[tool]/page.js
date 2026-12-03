@@ -2,6 +2,10 @@ import { notFound } from "next/navigation";
 import { seoData } from "@/lib/seoData";
 import { generateSchemas } from "@/lib/generateSchemas";
 import ToolLoader from "@/components/ToolLoader";
+import RelatedStrip from "@/components/RelatedStrip";
+
+// tool pages that had no "related tools" links of their own
+const ADD_RELATED = new Set(["unit-converter", "youtube-thumbnail", "text-to-pdf"]);
 import { unstable_cache } from "next/cache";
 import { getExchangeRates } from "@/lib/exchangeRates";
 import { todayISO } from "@/lib/hijri";
@@ -228,6 +232,7 @@ export default async function ToolPage({ params }) {
       ))}
       {/* ✅ ToolLoader client pe sahi tool ka chunk load karega */}
       <ToolLoader key={tool} tool={baseTool} seo={pageData} {...toolProps} />
+      {ADD_RELATED.has(tool) && <RelatedStrip path={"/" + tool} />}
     </>
   );
 }

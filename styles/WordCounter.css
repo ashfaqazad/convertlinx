@@ -3,13 +3,12 @@
    styles/WordCounter.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .wc-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F0F9FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -126,7 +125,7 @@
   background: #F8FAFF;
   border-radius: 16px;
   padding: 18px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 14px;
   line-height: 1.8;
   color: #1a1a2e;
@@ -149,7 +148,7 @@
 }
 
 .wc-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 13px;
   padding: 10px 20px;
@@ -321,7 +320,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;
