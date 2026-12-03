@@ -233,3 +233,7 @@ html.dark[data-clx-true-colors] .clx-related-title { color: #e2e8f0; }
 html.dark[data-clx-true-colors] .clx-related-chip { background: #111827; border-color: #334155; color: #c7d2fe; }
 html.dark[data-clx-true-colors] main button:disabled[class*="bg-gray-"],
 html.dark[data-clx-true-colors] .vc-btn:disabled { background: #334155 !important; color: #cbd5e1 !important; }
+
+/* tool page headings: plain words white in dark mode, however the page was
+   opened (gradient words keep their own text-fill colour) */
+html.dark[data-clx-true-colors] main :is(h1, h2) { color: #f1f5f9 !important; }
