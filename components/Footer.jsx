@@ -7,14 +7,14 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer style={{ background: 'linear-gradient(to top, #1a1a2e, #1e1b4b, #1a1a2e)' }} className="text-gray-300 py-10">
+    <footer style={{ background: '#071A1A', borderTop: '3px solid transparent', borderImage: 'linear-gradient(90deg, #14B8A6, #FBBF24) 1' }} className="text-slate-300 py-12">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8">
 
           {/* ── Brand & Intro ── */}
           <div>
             <h3 className="text-xl font-extrabold text-white mb-3">
-              Convert<span style={{ color: '#818CF8' }}>Linx</span>
+              Convert<span style={{ color: '#2DD4BF' }}>Linx</span>
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
               Free online tools for images, PDFs & files — no signup, no ads, no watermarks.
@@ -22,7 +22,7 @@ const Footer = () => {
             </p>
 
             {/* ── Cross-linking Banner (PDFLinx Link) ── */}
-            <div className="pt-3 border-t border-indigo-900/50">
+            <div className="pt-3 border-t border-teal-900/60">
               <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                 MORE FREE TOOLS
               </span>
@@ -30,75 +30,75 @@ const Footer = () => {
                 href="https://pdflinx.com"
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-indigo-400 transition"
+                className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-teal-300 transition"
               >
                 <span>📄</span>
-                <span>PDF Tools → <strong className="text-gray-300 hover:text-white">pdflinx.com</strong></span>
+                <span>PDF Tools → <strong className="text-gray-300 hover:text-teal-200">pdflinx.com</strong></span>
               </a>
             </div>
           </div>
 
           {/* ── Tools Col 1 ── */}
           <div>
-            <h4 className="text-base font-semibold text-white mb-3">Converters</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">Converters</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/image-to-text" className="hover:text-indigo-400 transition">Image to Text (OCR)</Link></li>
-              <li><Link href="/image-compressor" className="hover:text-indigo-400 transition">Image Compressor</Link></li>
-              <li><Link href="/image-converter" className="hover:text-indigo-400 transition">Image Converter</Link></li>
-              <li><Link href="/heic-to-jpg" className="hover:text-indigo-400 transition">HEIC to JPG</Link></li>
-              <li><Link href="/webp-to-jpg" className="hover:text-indigo-400 transition">WebP to JPG</Link></li>
-              <li><Link href="/jpg-to-webp" className="hover:text-indigo-400 transition">JPG to WebP</Link></li>
-              <li><Link href="/webp-to-png" className="hover:text-indigo-400 transition">WebP to PNG</Link></li>
-              <li><Link href="/avif-to-jpg" className="hover:text-indigo-400 transition">AVIF to JPG</Link></li>
-              <li><Link href="/text-to-pdf" className="hover:text-indigo-400 transition">Text to PDF</Link></li>
-              <li><Link href="/unit-converter" className="hover:text-indigo-400 transition">Unit Converter</Link></li>
+              <li><Link href="/image-to-text" className="hover:text-teal-300 transition">Image to Text (OCR)</Link></li>
+              <li><Link href="/image-compressor" className="hover:text-teal-300 transition">Image Compressor</Link></li>
+              <li><Link href="/image-converter" className="hover:text-teal-300 transition">Image Converter</Link></li>
+              <li><Link href="/heic-to-jpg" className="hover:text-teal-300 transition">HEIC to JPG</Link></li>
+              <li><Link href="/webp-to-jpg" className="hover:text-teal-300 transition">WebP to JPG</Link></li>
+              <li><Link href="/jpg-to-webp" className="hover:text-teal-300 transition">JPG to WebP</Link></li>
+              <li><Link href="/webp-to-png" className="hover:text-teal-300 transition">WebP to PNG</Link></li>
+              <li><Link href="/avif-to-jpg" className="hover:text-teal-300 transition">AVIF to JPG</Link></li>
+              <li><Link href="/text-to-pdf" className="hover:text-teal-300 transition">Text to PDF</Link></li>
+              <li><Link href="/unit-converter" className="hover:text-teal-300 transition">Unit Converter</Link></li>
             </ul>
           </div>
 
           {/* ── Tools Col 2 ── */}
           <div>
-            <h4 className="text-base font-semibold text-white mb-3">Free Tools</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">Free Tools</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/qr-generator" className="hover:text-indigo-400 transition">QR Code Generator</Link></li>
-              <li><Link href="/password-gen" className="hover:text-indigo-400 transition">Password Generator</Link></li>
-              <li><Link href="/youtube-thumbnail" className="hover:text-indigo-400 transition">YouTube Thumbnail</Link></li>
-              <li><Link href="/signature-maker" className="hover:text-indigo-400 transition">Signature Maker</Link></li>
-              <li><Link href="/image-resizer" className="hover:text-indigo-400 transition">Image Resizer</Link></li>
-              <li><Link href="/image-cropper" className="hover:text-indigo-400 transition">Image Cropper</Link></li>
-              <li><Link href="/today-islamic-date" className="hover:text-indigo-400 transition">Today Islamic Date</Link></li>
-              <li><Link href="/hijri-date-converter" className="hover:text-indigo-400 transition">Hijri Date Converter</Link></li>
-              <li><Link href="/currency-converter" className="hover:text-indigo-400 transition">Currency Converter</Link></li>
-              <li><Link href="/age-calculator" className="hover:text-indigo-400 transition">Age Calculator</Link></li>
-              <li><Link href="/percentage-calculator" className="hover:text-indigo-400 transition">Percentage Calculator</Link></li>
+              <li><Link href="/qr-generator" className="hover:text-teal-300 transition">QR Code Generator</Link></li>
+              <li><Link href="/password-gen" className="hover:text-teal-300 transition">Password Generator</Link></li>
+              <li><Link href="/youtube-thumbnail" className="hover:text-teal-300 transition">YouTube Thumbnail</Link></li>
+              <li><Link href="/signature-maker" className="hover:text-teal-300 transition">Signature Maker</Link></li>
+              <li><Link href="/image-resizer" className="hover:text-teal-300 transition">Image Resizer</Link></li>
+              <li><Link href="/image-cropper" className="hover:text-teal-300 transition">Image Cropper</Link></li>
+              <li><Link href="/today-islamic-date" className="hover:text-teal-300 transition">Today Islamic Date</Link></li>
+              <li><Link href="/hijri-date-converter" className="hover:text-teal-300 transition">Hijri Date Converter</Link></li>
+              <li><Link href="/currency-converter" className="hover:text-teal-300 transition">Currency Converter</Link></li>
+              <li><Link href="/age-calculator" className="hover:text-teal-300 transition">Age Calculator</Link></li>
+              <li><Link href="/percentage-calculator" className="hover:text-teal-300 transition">Percentage Calculator</Link></li>
             </ul>
           </div>
 
           {/* ── Text & Dev Tools ── */}
           <div>
-            <h4 className="text-base font-semibold text-white mb-3">Text & Dev</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">Text & Dev</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/word-counter" className="hover:text-indigo-400 transition">Word Counter</Link></li>
-              <li><Link href="/case-converter" className="hover:text-indigo-400 transition">Case Converter</Link></li>
-              <li><Link href="/lorem-ipsum" className="hover:text-indigo-400 transition">Lorem Ipsum Generator</Link></li>
-              <li><Link href="/json-formatter" className="hover:text-indigo-400 transition">JSON Formatter</Link></li>
-              <li><Link href="/base64-tool" className="hover:text-indigo-400 transition">Base64 Tool</Link></li>
-              <li><Link href="/color-picker" className="hover:text-indigo-400 transition">Color Picker</Link></li>
+              <li><Link href="/word-counter" className="hover:text-teal-300 transition">Word Counter</Link></li>
+              <li><Link href="/case-converter" className="hover:text-teal-300 transition">Case Converter</Link></li>
+              <li><Link href="/lorem-ipsum" className="hover:text-teal-300 transition">Lorem Ipsum Generator</Link></li>
+              <li><Link href="/json-formatter" className="hover:text-teal-300 transition">JSON Formatter</Link></li>
+              <li><Link href="/base64-tool" className="hover:text-teal-300 transition">Base64 Tool</Link></li>
+              <li><Link href="/color-picker" className="hover:text-teal-300 transition">Color Picker</Link></li>
             </ul>
           </div>
 
           {/* ── Connect ── */}
           <div>
-            <h4 className="text-base font-semibold text-white mb-3">Company</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">Company</h4>
             <ul className="space-y-2 text-sm mb-5">
-              <li><Link href="/about" className="hover:text-indigo-400 transition">About</Link></li>
-              <li><Link href="/contact" className="hover:text-indigo-400 transition">Contact</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-indigo-400 transition">Privacy Policy</Link></li>
-              <li><Link href="/terms-and-conditions" className="hover:text-indigo-400 transition">Terms and Conditions</Link></li>
+              <li><Link href="/about" className="hover:text-teal-300 transition">About</Link></li>
+              <li><Link href="/contact" className="hover:text-teal-300 transition">Contact</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-teal-300 transition">Privacy Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-teal-300 transition">Terms and Conditions</Link></li>
             </ul>
             <Link
               href="/contact"
-              className="inline-block text-white font-semibold px-5 py-2 rounded-lg text-sm transition"
-              style={{ background: 'linear-gradient(135deg, #6366F1, #8B5CF6)', boxShadow: '0 4px 12px rgba(99,102,241,0.35)' }}
+              className="inline-block font-bold px-5 py-2 rounded-full text-sm transition hover:brightness-105"
+              style={{ background: '#FBBF24', color: '#042F2E', boxShadow: '0 6px 16px rgba(251,191,36,0.3)' }}
             >
               Get in Touch →
             </Link>
@@ -106,7 +106,7 @@ const Footer = () => {
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="border-t pt-6 text-center" style={{ borderColor: 'rgba(99,102,241,0.15)' }}>
+        <div className="border-t pt-6 text-center" style={{ borderColor: 'rgba(45,212,191,0.15)' }}>
           <p className="text-gray-500 text-sm">
             © {year} ConvertLinx • All Rights Reserved • Made with ❤️ for people who hate slow, bloated tools
           </p>
@@ -114,7 +114,7 @@ const Footer = () => {
             Free tools • No data stored • No tracking • Processed in your browser
           </p>
 <p className="text-gray-500 text-xs mt-2">
-<a href="https://github.com/ashfaqazad/convertlinx" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition">⭐ Star ConvertLinx on GitHub</a>
+<a href="https://github.com/ashfaqazad/convertlinx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition">⭐ Star ConvertLinx on GitHub</a>
 </p>
         </div>
       </div>

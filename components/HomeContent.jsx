@@ -1108,7 +1108,8 @@ export default function HomeContent() {
 
         {/* ── BOTTOM CTA ── */}
         <section className="home-bottom-cta">
-          <div className="max-w-2xl mx-auto">
+          <div className="home-bottom-cta-card">
+          <div className="home-bottom-cta-inner">
             <div className="home-bottom-cta-badge">Ready to get started?</div>
             <h2 className="home-bottom-cta-title">
               All tools. Zero cost. Right now.
@@ -1119,6 +1120,7 @@ export default function HomeContent() {
             <button onClick={scrollToTools} className="home-bottom-cta-btn">
               Browse All Tools →
             </button>
+          </div>
           </div>
         </section>
 

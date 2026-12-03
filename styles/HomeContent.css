@@ -753,53 +753,91 @@
 
 /* ── BOTTOM CTA ── */
 .home-bottom-cta {
-  background: linear-gradient(135deg, #6366F1 0%, #7C3AED 50%, #8B5CF6 100%);
-  padding: 76px 24px;
-  text-align: center;
+  padding: 72px 24px;
+  background: #F8FAFC;
 }
+
+.home-bottom-cta-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #042F2E 0%, #0F766E 55%, #0E7490 100%);
+  box-shadow: 0 30px 60px -30px rgba(4, 47, 46, 0.55);
+}
+
+/* dotted grid + warm glow */
+.home-bottom-cta-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.home-bottom-cta-card::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251,191,36,0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.home-bottom-cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
 
 .home-bottom-cta-badge {
   display: inline-block;
   padding: 5px 16px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.25);
-  color: rgba(255,255,255,0.92);
+  background: rgba(251,191,36,0.15);
+  border: 1px solid rgba(251,191,36,0.45);
+  color: #FCD34D;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   margin-bottom: 18px;
 }
 
 .home-bottom-cta-title {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #ffffff;
   margin: 0 0 14px;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .home-bottom-cta-sub {
-  color: rgba(255,255,255,0.75);
-  margin: 0 0 36px;
+  color: rgba(236,254,255,0.78);
+  margin: 0 0 34px;
   font-size: 1.05rem;
 }
 
 .home-bottom-cta-btn {
-  background: #ffffff;
+  background: #FBBF24;
   border: 0;
-  color: #4F46E5;
+  color: #042F2E;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.95rem;
   padding: 14px 36px;
-  border-radius: 14px;
+  border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 10px 24px -10px rgba(0,0,0,0.35);
+  box-shadow: 0 12px 28px -10px rgba(251,191,36,0.6);
   transition: all 0.3s ease;
 }
 
-.home-bottom-cta-btn:hover { transform: translateY(-2px); background: #F5F3FF; }
+.home-bottom-cta-btn:hover { transform: translateY(-2px); background: #FCD34D; }
 
 /* ── BACK TO TOP ── */
 .home-back-top {
@@ -917,7 +955,8 @@
   .home-faq-item summary h3 { font-size: 0.95rem; }
   .home-faq-item p { padding: 0 16px 18px; font-size: 0.9rem; }
 
-  .home-bottom-cta { padding: 56px 18px; }
+  .home-bottom-cta { padding: 48px 14px; }
+  .home-bottom-cta-card { padding: 48px 20px; border-radius: 22px; }
   .home-back-top { bottom: 18px; right: 18px; }
 }
 
