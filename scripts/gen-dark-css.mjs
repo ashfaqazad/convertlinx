@@ -71,6 +71,7 @@ function mapColor(str, kind) {
     out = { h: grey ? NAVY : h, s: grey ? 0.32 : Math.min(s * 0.25, 0.18), l: 0.07 + (l - 0.75) * 0.32 };
   } else if (kind === "text") {
     if (l >= 0.62 || contrastOnDark(c) >= 4.5) return null; // already readable on a dark surface
+    if (l < 0.2) return fmt({ r: 241 / 255, g: 245 / 255, b: 249 / 255 }, c.a); // near-black ink -> white (#f1f5f9)
     const grey = s < 0.15;
     out = grey
       ? { h: NAVY, s: 0.2, l: clamp(0.97 - l * 0.55, 0.62, 0.95) }
@@ -178,7 +179,14 @@ for (const kind of ["bg", "border", "text"]) {
   for (const h of [...inline[kind]].sort()) {
     const to = mapColor(h, kind);
     if (!to) continue;
-    const sels = props[kind].flatMap((pr) => [`[style^="${pr}:${h}" i]`, `[style*=";${pr}:${h}" i]`]);
+    /* server HTML has "color:#7c3aed"; after a client-side page change React
+       sets the style through the DOM, which writes "color: rgb(124, 58, 237)" */
+    const c = parseColor(h);
+    const rgb = `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
+    const sels = props[kind].flatMap((pr) => [
+      `[style^="${pr}:${h}" i]`, `[style*=";${pr}:${h}" i]`,
+      `[style^="${pr}: ${rgb}"]`, `[style*="; ${pr}: ${rgb}"]`,
+    ]);
     const prop = kind === "text" ? "color" : kind === "bg" ? "background-color" : "border-color";
     inl += `${SCOPE} main :is(${sels.join(", ")})${KEEP} { ${prop}: ${to} !important; }\n`;
     rules++;
