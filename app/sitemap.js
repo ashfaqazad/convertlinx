@@ -54,7 +54,7 @@ const LAST_MODIFIED = {
   "/blog/how-to-calculate-age-and-percentage": "2026-11-28",
   "/hijri-date-converter": "2026-11-28",
   "/today-islamic-date": "2026-11-28",
-  "/currency-converter": "2026-11-28",
+  "/currency-converter": "2026-12-04",
   "/usd-to-pkr": "2026-11-27",
   "/sar-to-pkr": "2026-11-27",
   "/aed-to-pkr": "2026-11-27",
