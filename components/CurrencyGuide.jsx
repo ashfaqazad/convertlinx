@@ -17,8 +17,14 @@ const POPULAR = [
   ["USD", "US dollar", "/usd-to-pkr", "freelance payments, online shopping and the everyday dollar to PKR rate"],
   ["AED", "UAE dirham", "/aed-to-pkr", "salaries and money sent home from Dubai and Abu Dhabi"],
   ["SAR", "Saudi riyal", "/sar-to-pkr", "remittances from Saudi Arabia and Umrah budgets"],
-  ["GBP", "British pound", null, "money from the UK and UK university fees"],
-  ["EUR", "euro", null, "payments from Europe and Schengen visa fees"],
+  ["GBP", "British pound", "/gbp-to-pkr", "money from the UK and UK university fees"],
+  ["EUR", "euro", "/eur-to-pkr", "payments from Europe and Schengen visa fees"],
+  ["QAR", "Qatari riyal", "/qar-to-pkr", "salaries sent home from Qatar"],
+  ["KWD", "Kuwaiti dinar", "/kwd-to-pkr", "salaries and savings from Kuwait"],
+  ["OMR", "Omani rial", "/omr-to-pkr", "money sent from Muscat and the rest of Oman"],
+  ["BHD", "Bahraini dinar", "/bhd-to-pkr", "remittances from Bahrain"],
+  ["CAD", "Canadian dollar", "/cad-to-pkr", "study costs and family support from Canada"],
+  ["AUD", "Australian dollar", "/aud-to-pkr", "student budgets and transfers from Australia"],
 ];
 
 export default function CurrencyGuide({ rates, updated }) {

@@ -87,6 +87,14 @@ const Footer = () => {
               <li><Link href="/base64-tool" className="hover:text-teal-300 transition">Base64 Tool</Link></li>
               <li><Link href="/color-picker" className="hover:text-teal-300 transition">Color Picker</Link></li>
             </ul>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mt-6 mb-4">Currency Rates</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/usd-to-pkr" className="hover:text-teal-300 transition">USD to PKR</Link></li>
+              <li><Link href="/sar-to-pkr" className="hover:text-teal-300 transition">SAR to PKR</Link></li>
+              <li><Link href="/aed-to-pkr" className="hover:text-teal-300 transition">AED to PKR</Link></li>
+              <li><Link href="/gbp-to-pkr" className="hover:text-teal-300 transition">GBP to PKR</Link></li>
+              <li><Link href="/eur-to-pkr" className="hover:text-teal-300 transition">EUR to PKR</Link></li>
+            </ul>
           </div>
 
           {/* ── Connect ── */}
