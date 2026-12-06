@@ -48,6 +48,9 @@ const toolMap = {
   'youtube-money-calculator': dynamic(() => import('@/components/tools/YoutubeMoneyCalculator')),
   'invoice-generator':       dynamic(() => import('@/components/tools/InvoiceGenerator')),
   'dollar-rate-comparison':  dynamic(() => import('@/components/tools/DollarRateComparison')),
+  'discount-calculator':     dynamic(() => import('@/components/tools/DiscountCalculator')),
+  'tip-calculator':          dynamic(() => import('@/components/tools/TipCalculator')),
+  'gpa-calculator':          dynamic(() => import('@/components/tools/GpaCalculator')),
 
 }
 

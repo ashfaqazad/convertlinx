@@ -39,6 +39,9 @@ import {
   BadgeDollarSign,
   ReceiptText,
   Scale,
+  Tag,
+  HandCoins,
+  GraduationCap,
 } from "lucide-react";
 import { findTool } from "@/lib/navTools";
 import { readRecent, RECENT_KEY } from "@/components/SiteChrome";
@@ -803,6 +806,33 @@ export default function HomeContent() {
       link: "/percentage-calculator",
       icon: <Percent className="w-7 h-7" />,
       accent: "#6D28D9",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "Discount Calculator",
+      desc: "Sale price, percent off and original price, with extra discounts and tax.",
+      link: "/discount-calculator",
+      icon: <Tag className="w-7 h-7" />,
+      accent: "#EA580C",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "Tip Calculator",
+      desc: "Work out the tip and split the bill, in any currency.",
+      link: "/tip-calculator",
+      icon: <HandCoins className="w-7 h-7" />,
+      accent: "#0D9488",
+      tag: "New",
+      cat: "utility",
+    },
+    {
+      title: "GPA Calculator",
+      desc: "Semester GPA and CGPA on 4.0 or 10-point scales, plus CGPA to percentage.",
+      link: "/gpa-calculator",
+      icon: <GraduationCap className="w-7 h-7" />,
+      accent: "#1D4ED8",
       tag: "New",
       cat: "utility",
     },

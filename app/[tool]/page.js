@@ -60,6 +60,9 @@ const BASE_TOOLS = new Set([
   "youtube-money-calculator",
   "invoice-generator",
   "dollar-rate-comparison",
+  "discount-calculator",
+  "tip-calculator",
+  "gpa-calculator",
 
 ]);
 

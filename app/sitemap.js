@@ -47,7 +47,10 @@ const LAST_MODIFIED = {
   "/avif-to-jpg": "2026-11-28",
   "/blog/webp-avif-to-jpg-png-guide": "2026-11-28",
   "/age-calculator": "2026-11-28",
-  "/percentage-calculator": "2026-11-28",
+  "/percentage-calculator": "2026-12-06",
+  "/discount-calculator": "2026-12-06",
+  "/tip-calculator": "2026-12-06",
+  "/gpa-calculator": "2026-12-06",
   "/youtube-money-calculator": "2026-12-03",
   "/invoice-generator": "2026-12-03",
   "/dollar-rate-comparison": "2026-12-03",
@@ -193,6 +196,9 @@ export default function sitemap() {
     // Calculators
     "/age-calculator",
     "/percentage-calculator",
+    "/discount-calculator",
+    "/tip-calculator",
+    "/gpa-calculator",
 
     // Money tools
     "/youtube-money-calculator",

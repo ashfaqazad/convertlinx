@@ -125,7 +125,7 @@ export default function PercentageCalculator({ seo }) {
           { icon: ShieldCheck, color: "#F59E0B", title: "Private", desc: "Your numbers are calculated in your browser and not uploaded." },
         ]}
         steps={seo.howItWorks}
-        related={[["/unit-converter", "Unit Converter"], ["/currency-converter", "Currency Converter"], ["/age-calculator", "Age Calculator"]]}
+        related={[["/discount-calculator", "Discount Calculator"], ["/unit-converter", "Unit Converter"], ["/currency-converter", "Currency Converter"], ["/age-calculator", "Age Calculator"]]}
         content={TOOL_CONTENT["percentage-calculator"]}
         ctaTitle="Work out another percentage"
         ctaText="Free, no signup, and the maths runs in your browser."

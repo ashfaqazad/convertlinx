@@ -70,6 +70,9 @@ const Footer = () => {
               <li><Link href="/currency-converter" className="hover:text-teal-300 transition">Currency Converter</Link></li>
               <li><Link href="/age-calculator" className="hover:text-teal-300 transition">Age Calculator</Link></li>
               <li><Link href="/percentage-calculator" className="hover:text-teal-300 transition">Percentage Calculator</Link></li>
+              <li><Link href="/discount-calculator" className="hover:text-teal-300 transition">Discount Calculator</Link></li>
+              <li><Link href="/tip-calculator" className="hover:text-teal-300 transition">Tip Calculator</Link></li>
+              <li><Link href="/gpa-calculator" className="hover:text-teal-300 transition">GPA Calculator</Link></li>
               <li><Link href="/youtube-money-calculator" className="hover:text-teal-300 transition">YouTube Money Calculator</Link></li>
               <li><Link href="/invoice-generator" className="hover:text-teal-300 transition">Invoice Generator</Link></li>
               <li><Link href="/dollar-rate-comparison" className="hover:text-teal-300 transition">Dollar Rate Comparison</Link></li>
