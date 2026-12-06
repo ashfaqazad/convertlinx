@@ -3280,6 +3280,51 @@ const blogs = [
 
 <p>Writing an invitation or a short notice? The <a href="/word-counter" class="text-teal-600 hover:underline">Word Counter</a> helps you keep it to length.</p>
 
+<h3>Worked examples</h3>
+
+<p><strong>Gregorian to Hijri.</strong> Suppose a form asks for the Hijri date of a birth on 1 January 2000. You enter the Gregorian date in the converter, pick Gregorian to Hijri, and it returns the Hijri day, month and year with the month name in English and Urdu. Write that on the form, and keep a note of which calendar rule produced it.</p>
+
+<p><strong>Hijri to Gregorian.</strong> A family paper says a wedding took place on 12 Rabi al-Awwal. To find the civil date, you need the year as well. Enter all three parts, choose Hijri to Gregorian, and read the Gregorian result. Without the Hijri year the conversion is impossible, because the same Hijri day falls on a different Gregorian date every year.</p>
+
+<h3>Dates people commonly look up</h3>
+
+<ul>
+  <li><strong>1 Muharram</strong> is the Islamic New Year, and <strong>10 Muharram</strong> is Ashura.</li>
+  <li><strong>12 Rabi al-Awwal</strong> is observed by many communities as Eid Milad un Nabi.</li>
+  <li><strong>27 Rajab</strong> is remembered as Shab-e-Meraj.</li>
+  <li><strong>15 Shaban</strong> is Shab-e-Barat.</li>
+  <li><strong>1 Ramadan</strong> begins the fasting month, and the last ten nights contain Laylat al-Qadr.</li>
+  <li><strong>1 Shawwal</strong> is Eid al-Fitr.</li>
+  <li><strong>9 Dhu al-Hijjah</strong> is the Day of Arafah, and <strong>10 Dhu al-Hijjah</strong> is Eid al-Adha.</li>
+</ul>
+
+<p>Use the converter to see roughly where these fall in a given Gregorian year, then confirm the actual day with your local announcement. The exact day depends on the moon, so treat any printed calendar as a plan, not a promise.</p>
+
+<h3>When does the Hijri day begin?</h3>
+
+<p>A Gregorian day begins at midnight. A Hijri day begins at sunset. So the evening of one Gregorian date already belongs to the next Hijri date. This is why the night before Eid or the night of a special occasion is counted with the following day, and why people sometimes say the date changed "after Maghrib". A converter works with whole calendar days, so for anything that depends on the evening, think about which side of sunset you mean.</p>
+
+<h3>Tips for accurate results</h3>
+
+<ul>
+  <li>Always write down which calendar and which year you started from, so the conversion can be repeated.</li>
+  <li>Use the -1 or +1 adjustment only to match an announced local date, and note that you did.</li>
+  <li>For legal or official papers, copy the date exactly as the issuing office wrote it and convert only when asked.</li>
+  <li>Do not use any converter to decide the start of Ramadan or Eid. Those are declared by the moon sighting authority.</li>
+</ul>
+
+<h3>Frequently asked questions</h3>
+
+<p><strong>Why is today's Hijri date different on two websites?</strong> One may use the Umm al-Qura calculation and the other a local sighting rule, which can differ by a day.</p>
+
+<p><strong>How many days are in a Hijri year?</strong> 354 or 355, depending on whether the twelfth month has 29 or 30 days in that year.</p>
+
+<p><strong>Why does Ramadan come about ten or eleven days earlier each year?</strong> The Hijri year is about that much shorter than the Gregorian one, so every month drifts earlier through the seasons.</p>
+
+<p><strong>Can I convert dates from before the Hijri calendar began?</strong> No. Year 1 of the Hijri calendar corresponds to the year of the Hijra, 622 CE. Earlier dates have no Hijri equivalent.</p>
+
+<p>For today's date alone, open <a href="/today-islamic-date" class="text-teal-600 hover:underline">Today Islamic Date</a>. To check a birthday against both calendars, combine the converter with the <a href="/age-calculator" class="text-teal-600 hover:underline">Age Calculator</a>.</p>
+
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">
     Convert Hijri and Gregorian dates free, with no signup.
@@ -3336,6 +3381,61 @@ const blogs = [
 <p>Rates come from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" class="text-teal-600 hover:underline">Exchange Rate API</a> and are updated once a day. The converter shows the last update time, and if rates cannot be loaded it shows an error instead of a guessed number. Do not rely on it for trading or for settling a contract.</p>
 
 <p>Also converting measurements for a parcel or a purchase abroad? Try the <a href="/unit-converter" class="text-teal-600 hover:underline">Unit Converter</a>.</p>
+
+<h3>A worked comparison</h3>
+
+<p>The numbers below are round figures chosen only to make the arithmetic easy. They are not real exchange rates.</p>
+
+<p>Imagine you want to send 1,000 units of a foreign currency and two services quote you this. Service A shows a rate of 100 rupees per unit with a fee of 10 units. Service B shows a rate of 98 rupees per unit with no fee. Service A converts only 990 units (1,000 minus the fee), so the receiver gets 99,000 rupees. Service B converts all 1,000 units and the receiver gets 98,000 rupees. The service with the better looking rate gives more here, but change the fee to 25 units and the result flips: 97,500 rupees against 98,000. This is why the only number worth comparing is what the receiver finally gets.</p>
+
+<h3>Questions to ask before you send money</h3>
+
+<ul>
+  <li>Is the rate you were shown guaranteed, and for how long?</li>
+  <li>Is there a fixed fee, a percentage fee, or both, and is it charged in the sending or receiving currency?</li>
+  <li>Does the receiving bank or wallet deduct its own charge?</li>
+  <li>How long does the transfer take, and what happens if the details are wrong?</li>
+  <li>Is the service licensed to send money in your country?</li>
+</ul>
+
+<h3>Using the converter for planning</h3>
+
+<p>The converter is best for estimates. Freelancers can approximate what an invoice in dollars is worth in rupees before they choose a price. A family can check roughly how much a monthly remittance from Saudi Arabia or the UAE will cover at home. Travellers can sanity check a price tag in dirhams or riyals. In each case, treat the answer as a range, because the rate you finally get will differ a little.</p>
+
+<ol class="list-decimal list-inside space-y-3 ml-4 text-lg">
+  <li>Open the <a href="/currency-converter" class="text-teal-600 hover:underline">Currency Converter</a> or one of the pair pages above</li>
+  <li>Enter the amount and choose the two currencies</li>
+  <li>Note the update time shown with the rate</li>
+  <li>Subtract the fees and margin the service tells you about</li>
+  <li>Round down when budgeting, so a small move in the rate never leaves you short</li>
+</ol>
+
+<h3>Why the rate changes</h3>
+
+<p>Exchange rates move with demand for each currency, interest rates, trade and remittance flows, and central bank decisions. A rate that is fixed by a peg, like the riyal and the dirham against the dollar, moves much less against the dollar itself, but still moves against the rupee. Because ConvertLinx refreshes its rates once a day, it will not follow the minute by minute changes you see on a trading screen.</p>
+
+<h3>Frequently asked questions</h3>
+
+<p><strong>Why is the open market rate different from the converter?</strong> Exchange companies quote separate buying and selling prices and add a margin, so their figure differs from an indicative daily rate.</p>
+
+<p><strong>Is the converter rate the one my bank will use?</strong> No. Your bank applies its own rate on the day of the transaction.</p>
+
+<p><strong>How often is the rate updated?</strong> Once a day, and the page shows when it last updated.</p>
+
+<p><strong>Can I use it to settle a contract?</strong> No. For contracts and invoices, agree on a rate source and a date with the other party in writing.</p>
+
+<p>Prices abroad often come with different units too, so keep the <a href="/unit-converter" class="text-teal-600 hover:underline">Unit Converter</a> handy. If you also track discounts when shopping, the <a href="/percentage-calculator" class="text-teal-600 hover:underline">Percentage Calculator</a> helps you compare final prices.</p>
+
+<h3>Mistakes that cost people money</h3>
+
+<ul>
+  <li>Comparing only the advertised rate and ignoring the fee</li>
+  <li>Sending on a day the service's rate is clearly worse, when waiting a day would cost nothing</li>
+  <li>Forgetting that the receiving side may deduct a charge of its own</li>
+  <li>Using an old screenshot of a rate to plan a payment made days later</li>
+</ul>
+
+<p>A good habit is to ask for the final receivable amount in writing before you confirm any transfer.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">
@@ -3396,6 +3496,67 @@ const blogs = [
 
 <p>Need the Islamic date of birth too? Use the <a href="/hijri-date-converter" class="text-teal-600 hover:underline">Hijri Date Converter</a>. Working with prices from abroad? Convert them first with the <a href="/currency-converter" class="text-teal-600 hover:underline">Currency Converter</a>, and match measurements with the <a href="/unit-converter" class="text-teal-600 hover:underline">Unit Converter</a>.</p>
 
+<h3>More age examples</h3>
+
+<p><strong>Age on a closing date.</strong> A job advert says candidates must be under 30 on 1 August 2026. Someone born on 15 September 1996 turns 30 on 15 September 2026, so on 1 August 2026 they are still 29 years, 10 months and 17 days old, and they qualify. Always count to the date the notice names, not to today.</p>
+
+<p><strong>Days until the next birthday.</strong> Count the days left in the current month, add the full months, then add the days of the birthday month. A calculator does this faster, but the idea is the same: complete years, then months, then days.</p>
+
+<p><strong>Age in months.</strong> Babies and infants are usually measured in months. Multiply completed years by twelve and add the extra months.</p>
+
+<h3>Where an exact age is required</h3>
+
+<ul>
+  <li>School and college admission cut off dates</li>
+  <li>Government and private job applications</li>
+  <li>Insurance and pension eligibility</li>
+  <li>Driving licence and ID card applications</li>
+  <li>Sports categories that depend on age on a fixed date</li>
+</ul>
+
+<h3>More percentage formulas</h3>
+
+<ul>
+  <li><strong>Percentage of a number:</strong> divide the percentage by 100 and multiply. 15% of 840 is 0.15 x 840, which is 126.</li>
+  <li><strong>What percent is A of B:</strong> divide A by B and multiply by 100. 45 out of 60 is 75%.</li>
+  <li><strong>Percentage change:</strong> subtract the old value from the new one, divide by the old value, and multiply by 100. From 80 to 60 is minus 25%.</li>
+  <li><strong>Remove a tax that is included:</strong> if a price includes 10% tax, divide by 1.10. A price of 1,100 then has a base of 1,000 and tax of 100.</li>
+  <li><strong>Add a tip:</strong> multiply the bill by 1 plus the tip rate. A 10% tip on 3,000 gives 3,300.</li>
+</ul>
+
+<h3>Two discounts in a row</h3>
+
+<p>A shop takes 20% off, then an extra 10% at the till. This is not 30% off. After the first discount you pay 80% of the price, and the second takes 10% off that, so you pay 0.8 x 0.9, which is 72%. The total discount is 28%. Whenever discounts or increases are stacked, multiply the remaining shares instead of adding the percentages.</p>
+
+<h3>Percent and percentage points</h3>
+
+<p>If a rate rises from 5% to 8%, it has gone up by 3 percentage points, but by 60% in relative terms (3 divided by 5). News reports and bank notices often mix the two, so read carefully which one is meant.</p>
+
+<h3>Common mistakes</h3>
+
+<ul>
+  <li>Dividing by the new value instead of the old one when working out a change</li>
+  <li>Adding successive percentages instead of multiplying them</li>
+  <li>Counting the birth year as a completed year</li>
+  <li>Using today's date when the form asks for age on a fixed date</li>
+</ul>
+
+<h3>Frequently asked questions</h3>
+
+<p><strong>Does the age calculator count the day I was born?</strong> An age counts completed time, so the birth day itself is day zero and the first birthday completes one year.</p>
+
+<p><strong>How do I find the original price after a discount?</strong> Divide the price you paid by one minus the discount rate. For 30% off, divide by 0.7.</p>
+
+<p><strong>What is 0% of anything?</strong> Zero. And 100% is the whole amount.</p>
+
+<p><strong>Can a percentage be more than 100?</strong> Yes. A price that has doubled has risen by 100%, and one that has tripled has risen by 200%.</p>
+
+<p>For checking a sale price directly, use the <a href="/percentage-calculator" class="text-teal-600 hover:underline">Percentage Calculator</a>. The <a href="/hijri-date-converter" class="text-teal-600 hover:underline">Hijri Date Converter</a> will give the Islamic date for any birthday you work out here.</p>
+
+<h3>A quick way to check your own answer</h3>
+
+<p>After you use a calculator, test the result by counting forward. Add the completed years to the birth date, then the months, then the days, and you should land exactly on the date you were calculating to. If you do not, one of the numbers is wrong, and it is usually the month count when the birth day is near the end of a month.</p>
+
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">
     Calculate your exact age free, with no signup.
@@ -3451,6 +3612,68 @@ const blogs = [
 <h3>After converting</h3>
 
 <p>Shrink a file for an upload limit with the <a href="/image-compressor" class="text-teal-600 hover:underline">Image Compressor</a>, set exact dimensions with the <a href="/image-resizer" class="text-teal-600 hover:underline">Image Resizer</a>, or remove a background with the <a href="/background-remover" class="text-teal-600 hover:underline">Background Remover</a>. For other formats there are <a href="/png-to-jpg" class="text-teal-600 hover:underline">PNG to JPG</a>, <a href="/heic-to-jpg" class="text-teal-600 hover:underline">HEIC to JPG</a> and the general <a href="/image-converter" class="text-teal-600 hover:underline">Image Converter</a>.</p>
+
+<h3>A quick look at each format</h3>
+
+<ul>
+  <li><strong>JPG</strong> is the oldest and the most widely accepted. It is good for photos, but it cannot store transparency, and each save loses a little detail.</li>
+  <li><strong>PNG</strong> keeps every pixel exactly and supports transparent backgrounds. It suits logos, screenshots and graphics with sharp edges, and files are larger for photos.</li>
+  <li><strong>WebP</strong> was introduced by Google. It can store lossy or lossless images, transparency and animation, usually in a smaller file than JPG or PNG.</li>
+  <li><strong>AVIF</strong> is based on the AV1 video codec. It often makes smaller files than WebP at similar quality, but fewer older programs can open it.</li>
+</ul>
+
+<h3>Where each format is a good choice</h3>
+
+<p>For uploads to government portals, job sites, school forms and email, use JPG, or PNG if the picture is a graphic with transparency. For your own website, WebP or AVIF will keep pages lighter, as long as your visitors use a modern browser. For printing, convert to JPG or PNG first, because print shops and many editors expect them.</p>
+
+<h3>How to tell what format a file really is</h3>
+
+<p>The ending of the file name is only a label. Some downloaded files have a .jpg name but contain WebP data, and some tools refuse them for that reason. If an upload fails even though the name looks right, run the file through a converter and download a new copy. A real JPG or PNG will then be produced.</p>
+
+<h3>Choosing the quality setting</h3>
+
+<ol class="list-decimal list-inside space-y-3 ml-4 text-lg">
+  <li>Start with a high setting for photos you plan to keep or print</li>
+  <li>Lower it a little for forms with a size limit, and check the result by zooming in</li>
+  <li>If the file is still too big, shrink the dimensions with the <a href="/image-resizer" class="text-teal-600 hover:underline">Image Resizer</a> instead of lowering quality further</li>
+  <li>Keep the original file in case you need a different version later</li>
+</ol>
+
+<h3>Transparent pictures</h3>
+
+<p>JPG has no transparency. When a transparent WebP or PNG is saved as JPG, the empty areas must be filled with a solid colour, normally white. Pick a background colour that matches where the picture will be used. If you need the transparency to survive, convert to PNG or keep WebP.</p>
+
+<h3>Tips for batches</h3>
+
+<ul>
+  <li>Put all the files in one folder first, so you can select them together.</li>
+  <li>Download the ZIP when you convert many files, instead of saving them one by one.</li>
+  <li>Check one or two outputs before you delete the originals.</li>
+  <li>Rename the files afterwards, so the new copies are easy to tell apart.</li>
+</ul>
+
+<h3>Frequently asked questions</h3>
+
+<p><strong>Is WebP better than JPG?</strong> For web pages it is usually smaller, but JPG is accepted in more places.</p>
+
+<p><strong>Does converting reduce quality?</strong> Converting to JPG compresses again, so there is a small loss. Converting to PNG does not add loss, but it will not restore detail that was already gone.</p>
+
+<p><strong>Why is my converted file bigger?</strong> JPG and PNG are less compact than WebP and AVIF, so the same picture takes more space.</p>
+
+<p><strong>Can I convert an animated WebP?</strong> You will get one still frame.</p>
+
+<p><strong>Are my files uploaded?</strong> No, the conversion runs in your browser on your own device.</p>
+
+<h3>A simple checklist before you upload</h3>
+
+<ol class="list-decimal list-inside space-y-3 ml-4 text-lg">
+  <li>Read the form's rules for file type, file size and dimensions</li>
+  <li>Convert the picture to the format it asks for</li>
+  <li>Compare the new file size with the limit, and compress only if needed</li>
+  <li>Open the converted picture once to make sure it looks right before you attach it</li>
+</ol>
+
+<p>Doing the check in this order saves repeated failed uploads, which are the most common reason people end up searching for a converter at all.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">

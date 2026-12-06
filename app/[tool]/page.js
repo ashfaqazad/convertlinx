@@ -1,3 +1,4 @@
+import ToolGuide from "@/components/ToolGuide";
 import { notFound } from "next/navigation";
 import { seoData } from "@/lib/seoData";
 import { generateSchemas } from "@/lib/generateSchemas";
@@ -228,6 +229,7 @@ export default async function ToolPage({ params }) {
       ))}
       {/* ✅ ToolLoader client pe sahi tool ka chunk load karega */}
       <ToolLoader key={tool} tool={baseTool} seo={pageData} {...toolProps} />
+      <ToolGuide slug={tool} />
     </>
   );
 }

@@ -75,6 +75,63 @@ export default function PrivacyPolicy() {
           </a>.
         </p>
 
+        <h2 className="text-xl font-semibold mt-6 mb-2">Advertising and Third-Party Vendors</h2>
+        <p className="mb-4">
+          Third-party vendors, including Google, may show advertisements on
+          ConvertLinx and use cookies to serve ads based on a user&apos;s previous
+          visits to this and other websites. Google&apos;s use of advertising cookies,
+          including the DoubleClick cookie, enables it and its partners to serve
+          ads to you based on your visit to our site and other sites on the
+          internet.
+        </p>
+        <p className="mb-4">
+          You can opt out of personalised advertising by visiting{' '}
+          <a
+            href="https://www.google.com/settings/ads"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Ads Settings
+          </a>
+          . You can also visit{' '}
+          <a
+            href="https://www.aboutads.info"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            aboutads.info
+          </a>{' '}
+          to opt out of the use of third-party vendors&apos; cookies for
+          personalised advertising.
+        </p>
+
+        <h2 className="text-xl font-semibold mt-6 mb-2">Analytics</h2>
+        <p className="mb-4">
+          We use Google Analytics and a visitor counter to understand how the
+          site is used, such as which pages are visited. These services may set
+          cookies and receive technical information like your IP address and
+          browser type.
+        </p>
+
+        <h2 className="text-xl font-semibold mt-6 mb-2">Visitors in the EU, EEA and UK</h2>
+        <p className="mb-4">
+          If you appear to be browsing from Europe, we ask for your consent
+          before analytics and advertising cookies are enabled. You can accept or
+          reject them in the banner, and you can change your choice at any time
+          with the Cookie settings link in the footer. Rejecting cookies does
+          not stop the tools from working.
+        </p>
+
+        <h2 className="text-xl font-semibold mt-6 mb-2">Files You Process</h2>
+        <p className="mb-4">
+          Most tools on ConvertLinx run in your browser, so the files and text
+          you use are processed on your own device. Some features may need a
+          request to our servers, for example to load exchange rates. We do not
+          keep your files.
+        </p>
+
         <h2 className="text-xl font-semibold mt-6 mb-2">Third-Party Links</h2>
         <p className="mb-4">
           Our website may contain links to third-party websites. ConvertLinx is not

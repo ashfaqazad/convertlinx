@@ -2,6 +2,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Script from "next/script";
+import ConsentBanner from "@/components/ConsentBanner";
 
 export const viewport = {
   width: "device-width",
@@ -175,6 +176,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="grow">{children}</main>
         <Footer />
+        <ConsentBanner />
 
         {/* ================= Google Analytics GA4 - convertlinx.com ================= */}
         <Script
@@ -185,6 +187,15 @@ export default function RootLayout({ children }) {
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            var tz = '';
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+            var inEurope = tz.indexOf('Europe/') === 0 || /^Atlantic.(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz);
+            var saved = null;
+            try { saved = localStorage.getItem('cx-consent'); } catch (e) {}
+            if (inEurope) {
+              var st = saved === 'granted' ? 'granted' : 'denied';
+              gtag('consent', 'default', { ad_storage: st, ad_user_data: st, ad_personalization: st, analytics_storage: st });
+            }
             gtag('js', new Date());
             gtag('config', 'G-03HBVKEYBK');
           `}
