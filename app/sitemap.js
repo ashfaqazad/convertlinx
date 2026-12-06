@@ -51,6 +51,9 @@ const LAST_MODIFIED = {
   "/discount-calculator": "2026-12-06",
   "/tip-calculator": "2026-12-06",
   "/gpa-calculator": "2026-12-06",
+  "/scientific-calculator": "2026-12-06",
+  "/date-calculator": "2026-12-06",
+  "/pregnancy-calculator": "2026-12-06",
   "/youtube-money-calculator": "2026-12-03",
   "/invoice-generator": "2026-12-03",
   "/dollar-rate-comparison": "2026-12-03",
@@ -199,6 +202,9 @@ export default function sitemap() {
     "/discount-calculator",
     "/tip-calculator",
     "/gpa-calculator",
+    "/scientific-calculator",
+    "/date-calculator",
+    "/pregnancy-calculator",
 
     // Money tools
     "/youtube-money-calculator",

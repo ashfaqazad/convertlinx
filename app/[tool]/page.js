@@ -63,6 +63,9 @@ const BASE_TOOLS = new Set([
   "discount-calculator",
   "tip-calculator",
   "gpa-calculator",
+  "date-calculator",
+  "pregnancy-calculator",
+  "scientific-calculator",
 
 ]);
 

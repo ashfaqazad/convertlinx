@@ -73,6 +73,9 @@ const Footer = () => {
               <li><Link href="/discount-calculator" className="hover:text-teal-300 transition">Discount Calculator</Link></li>
               <li><Link href="/tip-calculator" className="hover:text-teal-300 transition">Tip Calculator</Link></li>
               <li><Link href="/gpa-calculator" className="hover:text-teal-300 transition">GPA Calculator</Link></li>
+              <li><Link href="/scientific-calculator" className="hover:text-teal-300 transition">Scientific Calculator</Link></li>
+              <li><Link href="/date-calculator" className="hover:text-teal-300 transition">Date Calculator</Link></li>
+              <li><Link href="/pregnancy-calculator" className="hover:text-teal-300 transition">Pregnancy Calculator</Link></li>
               <li><Link href="/youtube-money-calculator" className="hover:text-teal-300 transition">YouTube Money Calculator</Link></li>
               <li><Link href="/invoice-generator" className="hover:text-teal-300 transition">Invoice Generator</Link></li>
               <li><Link href="/dollar-rate-comparison" className="hover:text-teal-300 transition">Dollar Rate Comparison</Link></li>

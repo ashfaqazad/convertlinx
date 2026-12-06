@@ -51,6 +51,9 @@ const toolMap = {
   'discount-calculator':     dynamic(() => import('@/components/tools/DiscountCalculator')),
   'tip-calculator':          dynamic(() => import('@/components/tools/TipCalculator')),
   'gpa-calculator':          dynamic(() => import('@/components/tools/GpaCalculator')),
+  'date-calculator':         dynamic(() => import('@/components/tools/DateCalculator')),
+  'pregnancy-calculator':    dynamic(() => import('@/components/tools/PregnancyCalculator')),
+  'scientific-calculator':   dynamic(() => import('@/components/tools/ScientificCalculator')),
 
 }
 
