@@ -3,13 +3,12 @@
    styles/TextToSlug.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .slug-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #FDFAF7;
   color: #1C1917;
   min-height: 100vh;
@@ -38,7 +37,7 @@
 
 /* ── HERO TEXT ── */
 .slug-hero-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: var(--font-dm-serif), 'DM Serif Display', serif;
   font-size: clamp(30px, 4.5vw, 48px);
   font-weight: 400;
   line-height: 1.15;
@@ -84,7 +83,7 @@
 }
 
 /* ── SECTION TYPOGRAPHY ── */
-.slug-section-title    { font-family: 'DM Serif Display', serif; font-size: 1.75rem; font-weight: 400; color: #1C1917; }
+.slug-section-title    { font-family: var(--font-dm-serif), 'DM Serif Display', serif; font-size: 1.75rem; font-weight: 400; color: #1C1917; }
 .slug-section-subtitle { color: #1C1917; }
 .slug-body-text        { color: #78716C; }
 .slug-card-title       { color: #1C1917; }
@@ -166,7 +165,7 @@
 .slug-input-hint    { font-size: 12px; color: #A8A29E; font-weight: 500; }
 
 .slug-input {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   font-weight: 500;
   color: #1C1917;
@@ -199,7 +198,7 @@
   text-transform: uppercase;
 }
 .slug-preset-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
   font-weight: 600;
   padding: 4px 12px;
@@ -238,7 +237,7 @@
   flex-wrap: wrap;
 }
 .slug-sep-tab {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 7px 16px;
@@ -403,7 +402,7 @@
   font-weight: 400;
 }
 .slug-copy-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
   font-weight: 700;
   display: inline-flex;
@@ -436,7 +435,7 @@
 /* ── TOOLBAR ── */
 .slug-toolbar { display: flex; gap: 10px; }
 .slug-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 13px;
   padding: 10px 20px;
@@ -588,7 +587,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;

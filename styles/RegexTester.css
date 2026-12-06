@@ -3,13 +3,12 @@
    styles/RegexTester.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .rt-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F5F3FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -191,7 +190,7 @@
   background: #F8F7FF;
   border-radius: 14px;
   padding: 14px 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 0.9rem;
   color: #1a1a2e;
   transition: all 0.2s ease;
@@ -382,7 +381,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;

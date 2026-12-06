@@ -165,16 +165,6 @@ export function ToolSections({ benefits, steps, related, content, ctaTitle, ctaT
           <ListBox title="Common Uses" items={uses} />
           <ListBox title="Who Should Use This?" items={who} />
           <ListBox title="Features" items={features} />
-          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
-            <p className="text-sm font-semibold text-slate-700 mb-3">
-              You may also find these free tools helpful:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {related.map(([href, label]) => (
-                <Link key={href} href={href} className="dc-chip">{label}</Link>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -192,6 +182,16 @@ export function ToolSections({ benefits, steps, related, content, ctaTitle, ctaT
                 <p className="mt-3 text-sm leading-relaxed" style={MUTED}>{faq.a}</p>
               </details>
             ))}
+          </div>
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <p className="text-sm font-semibold text-slate-700 mb-3">
+              You may also find these free tools helpful:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {related.map(([href, label]) => (
+                <Link key={href} href={href} className="dc-chip">{label}</Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

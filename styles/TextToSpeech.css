@@ -3,13 +3,12 @@
    styles/TextToSpeech.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .tts-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #FDFAF7;
   color: #1C1917;
   min-height: 100vh;
@@ -38,7 +37,7 @@
 
 /* ── HERO TEXT ── */
 .tts-hero-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: var(--font-dm-serif), 'DM Serif Display', serif;
   font-size: clamp(30px, 4.5vw, 48px);
   font-weight: 400;
   line-height: 1.15;
@@ -84,7 +83,7 @@
 }
 
 /* ── SECTION TYPOGRAPHY ── */
-.tts-section-title    { font-family: 'DM Serif Display', serif; font-size: 1.75rem; font-weight: 400; color: #1C1917; }
+.tts-section-title    { font-family: var(--font-dm-serif), 'DM Serif Display', serif; font-size: 1.75rem; font-weight: 400; color: #1C1917; }
 .tts-section-subtitle { color: #1C1917; }
 .tts-body-text        { color: #78716C; }
 .tts-card-title       { color: #1C1917; }
@@ -180,7 +179,7 @@
 .tts-char-counter.warn { color: #EF4444; }
 
 .tts-textarea {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 14px;
   line-height: 1.8;
   color: #374151;
@@ -242,7 +241,7 @@
   position: relative;
 }
 .tts-select {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #374151;
@@ -331,7 +330,7 @@
 
 /* ── BUTTONS ── */
 .tts-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 13px;
   padding: 10px 22px;
@@ -552,7 +551,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;

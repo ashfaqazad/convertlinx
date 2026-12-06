@@ -3,12 +3,11 @@
    styles/QRGenerator.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 .qr-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F5F3FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -44,7 +43,7 @@
   background: #F8F7FF;
   border: 1.5px solid #E0DCFF;
   color: #1a1a2e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
 }
 .qr-input:focus {
@@ -79,7 +78,7 @@
   box-shadow: 0 4px 15px rgba(99,102,241,0.35),
               0 1px 3px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
 }
 .download-btn:hover {

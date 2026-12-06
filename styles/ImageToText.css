@@ -3,13 +3,12 @@
    styles/ImageToText.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .it-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F5F3FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -143,7 +142,7 @@
   height: 340px;
   padding: 16px;
   font-size: 0.875rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F8FFFE;
   border: 1.5px solid #A5F3FC;
   border-radius: 12px;
@@ -162,7 +161,7 @@
 .it-copy-btn {
   background: linear-gradient(135deg, #0891B2 0%, #0F766E 100%);
   box-shadow: 0 4px 14px rgba(8,145,178,0.3);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   color: #ffffff;
   font-size: 0.95rem;
@@ -189,7 +188,7 @@
 
 /* ── RESULT: secondary actions + image preview ── */
 .it-secondary-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   color: #0891B2;
@@ -357,7 +356,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;

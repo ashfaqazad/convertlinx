@@ -75,7 +75,9 @@ export default function AddWatermark() {
 
     if (wmType === 'text') {
       const fs = Math.round((img.naturalWidth / 800) * fontSize);
-      ctx.font         = `bold ${fs}px Plus Jakarta Sans, sans-serif`;
+      // self-hosted font (next/font) exposes its real family name through --font-jakarta
+      const jakarta = getComputedStyle(document.documentElement).getPropertyValue('--font-jakarta').trim();
+      ctx.font         = `bold ${fs}px ${jakarta ? jakarta + ', ' : ''}Plus Jakarta Sans, sans-serif`;
       ctx.fillStyle    = color;
       ctx.textAlign    = 'center';
       ctx.textBaseline = 'middle';

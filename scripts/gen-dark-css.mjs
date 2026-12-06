@@ -1,0 +1,203 @@
+/*
+ * Generates styles/dark-true-colors.css: dark-mode overrides for the tool
+ * pages listed in lib/darkScope.js (image/colour tools that must show true
+ * colours, so they can't use the colour-flip filter).
+ *
+ * For every rule in the tool stylesheets it re-maps colours by lightness
+ * while keeping each colour's hue:
+ *   light backgrounds -> dark surfaces, dark text -> light text,
+ *   light borders -> dark borders. Mid/saturated accents are left alone.
+ * Images, canvases and inline-styled swatches are never touched.
+ *
+ * Run after editing a tool stylesheet:  node scripts/gen-dark-css.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import postcss from "postcss";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const STYLES = path.join(ROOT, "styles");
+const SKIP = new Set(["HomeContent.css", "SiteChrome.css", "theme.css", "dark-true-colors.css"]);
+const SCOPE = "html.dark[data-clx-true-colors]";
+
+/* ── colour helpers ── */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+function parseColor(str) {
+  let m;
+  if ((m = /^#([0-9a-f]{3,8})$/i.exec(str))) {
+    let h = m[1];
+    if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join("");
+    const n = (i) => parseInt(h.slice(i, i + 2), 16) / 255;
+    return { r: n(0), g: n(2), b: n(4), a: h.length === 8 ? n(6) : 1 };
+  }
+  if ((m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/i.exec(str))) {
+    let a = m[4] === undefined ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+    return { r: m[1] / 255, g: m[2] / 255, b: m[3] / 255, a };
+  }
+  if (/^white$/i.test(str)) return { r: 1, g: 1, b: 1, a: 1 };
+  if (/^black$/i.test(str)) return { r: 0, g: 0, b: 0, a: 1 };
+  return null;
+}
+function toHsl({ r, g, b }) {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l };
+  const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s, l };
+}
+function fromHsl({ h, s, l }) {
+  const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return { r: f(0), g: f(8), b: f(4) };
+}
+const hex = (v) => Math.round(clamp(v) * 255).toString(16).padStart(2, "0");
+function fmt({ r, g, b }, a) {
+  return a >= 1 ? `#${hex(r)}${hex(g)}${hex(b)}` : `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${+a.toFixed(3)})`;
+}
+const NAVY = 222;
+const lin = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const lum = ({ r, g, b }) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+const SURFACE_LUM = lum({ r: 26 / 255, g: 33 / 255, b: 50 / 255 }); // #1a2132 card surface
+const contrastOnDark = (c) => (lum(c) + 0.05) / (SURFACE_LUM + 0.05);
+
+function mapColor(str, kind) {
+  const c = parseColor(str);
+  if (!c) return null;
+  const { h, s, l } = toHsl(c);
+  let out;
+  if (kind === "bg") {
+    if (l < 0.75) return null; // accents / dark areas stay
+    const grey = s < 0.12;
+    out = { h: grey ? NAVY : h, s: grey ? 0.32 : Math.min(s * 0.25, 0.18), l: 0.07 + (l - 0.75) * 0.32 };
+  } else if (kind === "text") {
+    if (l >= 0.62 || contrastOnDark(c) >= 4.5) return null; // already readable on a dark surface
+    if (l < 0.2) return fmt({ r: 241 / 255, g: 245 / 255, b: 249 / 255 }, c.a); // near-black ink -> white (#f1f5f9)
+    const grey = s < 0.15;
+    out = grey
+      ? { h: NAVY, s: 0.2, l: clamp(0.97 - l * 0.55, 0.62, 0.95) }
+      : { h, s: Math.min(s, 0.85), l: clamp(0.86 - l * 0.25, 0.7, 0.8) };
+  } else if (kind === "border") {
+    if (l < 0.7) return null;
+    const grey = s < 0.12;
+    out = { h: grey ? NAVY : h, s: grey ? 0.25 : Math.min(s, 0.4), l: 0.17 + (1 - l) * 0.6 };
+  } else return null;
+  return fmt(fromHsl(out), c.a);
+}
+
+const COLOR_RE = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\bwhite\b|\bblack\b/g;
+function mapValue(value, kind) {
+  let changed = false;
+  const v = value.replace(COLOR_RE, (m) => {
+    const r = mapColor(m, kind);
+    if (r) { changed = true; return r; }
+    return m;
+  });
+  return changed ? v : null;
+}
+function kindOf(prop) {
+  if (/^(background|background-color|background-image)$/.test(prop)) return "bg";
+  if (/^(color|caret-color)$/.test(prop)) return "text";
+  if (/^(border(-(top|right|bottom|left))?(-color)?|outline(-color)?|column-rule-color)$/.test(prop)) return "border";
+  return null;
+}
+
+function scopeSelector(sel) {
+  return sel
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => {
+      if (/^(:root|html)\b/.test(s)) return s.replace(/^(:root|html)/, SCOPE);
+      if (/^body\b/.test(s)) return `${SCOPE} ${s}`;
+      return `${SCOPE} ${s}`;
+    })
+    .join(",\n");
+}
+
+let out = `/* GENERATED by scripts/gen-dark-css.mjs - do not edit by hand.\n   Dark mode for image/colour tool pages (see lib/darkScope.js). */\n\n`;
+let rules = 0;
+for (const file of fs.readdirSync(STYLES).filter((f) => f.endsWith(".css") && !SKIP.has(f)).sort()) {
+  const root = postcss.parse(fs.readFileSync(path.join(STYLES, file), "utf8"));
+  const outRoot = postcss.root();
+  root.walkRules((rule) => {
+    if (rule.parent?.type === "atrule" && /keyframes/i.test(rule.parent.name)) return;
+    const decls = [];
+    rule.each((d) => {
+      if (d.type !== "decl") return;
+      const kind = kindOf(d.prop.toLowerCase());
+      if (!kind) return;
+      const v = mapValue(d.value, kind);
+      if (v) decls.push(postcss.decl({ prop: d.prop, value: v, important: d.important }));
+    });
+    if (!decls.length) return;
+    const nr = postcss.rule({ selector: scopeSelector(rule.selector) });
+    decls.forEach((d) => nr.append(d));
+    rules++;
+    // keep @media / @supports wrappers
+    let target = outRoot, chain = [], p = rule.parent;
+    while (p && p.type === "atrule") { chain.unshift(p); p = p.parent; }
+    for (const at of chain) {
+      const copy = postcss.atRule({ name: at.name, params: at.params });
+      target.append(copy);
+      target = copy;
+    }
+    target.append(nr);
+  });
+  if (outRoot.nodes.length) out += `/* ── ${file} ── */\n` + outRoot.toString() + "\n\n";
+}
+/* ── inline style colours and text-[#hex] classes used in the tool components ──
+   React writes style={{ color: "#7C3AED" }} as style="color:#7C3AED"; match the
+   declaration at the start or after ";" so "border-color:" is not caught. */
+/* user-picked colours (swatches, contrast demo) and the signature pad stay exact */
+const KEEP = ":not(.clx-keep-colors, .clx-keep-colors *, [style*=\"touch-action\"], .cp-swatch-large, .cp-contrast-card, .cp-contrast-card *, .cp-shade-swatch, .cp-preset-dot, .pg-swatch, .pg-swatch *)";
+const srcFiles = [];
+const walk = (dir) => {
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fp = path.join(dir, f.name);
+    if (f.isDirectory()) walk(fp);
+    else if (/\.(jsx?|tsx?)$/.test(f.name)) srcFiles.push(fp);
+  }
+};
+walk(path.join(ROOT, "components"));
+walk(path.join(ROOT, "app"));
+const inline = { text: new Set(), bg: new Set(), border: new Set() };
+const twText = new Set();
+for (const f of srcFiles) {
+  const src = fs.readFileSync(f, "utf8");
+  /* every quoted hex literal: values also reach styles through ternaries and
+     data arrays ({ bg: "#F5F3FF", color: "#7C3AED" }); a rule only fires when an
+     element's style attribute holds that exact declaration */
+  for (const m of src.matchAll(/['"](#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6})['"]/g)) {
+    const h = m[1].toLowerCase();
+    inline.text.add(h); inline.bg.add(h); inline.border.add(h);
+  }
+  for (const m of src.matchAll(/\btext-\[(#[0-9a-fA-F]{3,8})\]/g)) twText.add(m[1]);
+}
+let inl = "/* ── inline styles in tool components ── */\n";
+const props = { text: ["color"], bg: ["background", "background-color"], border: ["border-color"] };
+for (const kind of ["bg", "border", "text"]) {
+  for (const h of [...inline[kind]].sort()) {
+    const to = mapColor(h, kind);
+    if (!to) continue;
+    /* server HTML has "color:#7c3aed"; after a client-side page change React
+       sets the style through the DOM, which writes "color: rgb(124, 58, 237)" */
+    const c = parseColor(h);
+    const rgb = `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
+    const sels = props[kind].flatMap((pr) => [
+      `[style^="${pr}:${h}" i]`, `[style*=";${pr}:${h}" i]`,
+      `[style^="${pr}: ${rgb}"]`, `[style*="; ${pr}: ${rgb}"]`,
+    ]);
+    const prop = kind === "text" ? "color" : kind === "bg" ? "background-color" : "border-color";
+    inl += `${SCOPE} main :is(${sels.join(", ")})${KEEP} { ${prop}: ${to} !important; }\n`;
+    rules++;
+  }
+}
+for (const h of [...twText].sort()) {
+  const to = mapColor(h, "text");
+  if (!to) continue;
+  inl += `${SCOPE} main .text-\\[\\${h}\\]${KEEP} { color: ${to} !important; }\n`;
+  rules++;
+}
+out += inl + "\n";
+fs.writeFileSync(path.join(STYLES, "dark-true-colors.css"), out);
+console.log(`wrote styles/dark-true-colors.css (${rules} rules)`);

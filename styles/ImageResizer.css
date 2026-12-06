@@ -5,12 +5,11 @@
    Accent: Rose → Violet (#F43F5E → #8B5CF6)
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 .ir-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F5F3FF;
   color: #1a1a2e;
   min-height: 100vh;
@@ -70,7 +69,7 @@
   border-radius: 9px;
   border: none;
   background: transparent;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #9CA3AF;
@@ -90,7 +89,7 @@
   background: #FFF1F2;
   border: 1.5px solid #FECDD3;
   color: #1a1a2e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   text-align: center;
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
@@ -111,7 +110,7 @@
   background: #FFF1F2;
   border: 1.5px solid #FECDD3;
   color: #1a1a2e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.25s, box-shadow 0.25s;
@@ -176,7 +175,7 @@
   text-align: left;
   cursor: pointer;
   transition: all 0.2s;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
 }
 .ir-preset-btn:hover {
   border-color: #F43F5E;
@@ -265,7 +264,7 @@
   background: linear-gradient(135deg, #F43F5E 0%, #8B5CF6 100%);
   box-shadow: 0 4px 15px rgba(244,63,94,0.35), 0 1px 3px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -287,7 +286,7 @@
   background: linear-gradient(135deg, #F43F5E 0%, #8B5CF6 100%);
   box-shadow: 0 4px 12px rgba(244,63,94,0.3);
   transition: all 0.3s ease;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -423,7 +422,7 @@
   background: rgba(16,185,129,0.1);
   border: 1px solid rgba(16,185,129,0.3);
   color: #059669;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
@@ -438,7 +437,7 @@
   background: rgba(244,63,94,0.06);
   border: 1.5px solid rgba(244,63,94,0.2);
   color: #BE123C;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
   transition: all 0.25s;
 }

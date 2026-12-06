@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { seoData } from "@/lib/seoData";
 import { generateSchemas } from "@/lib/generateSchemas";
 import ToolLoader from "@/components/ToolLoader";
+import RelatedStrip from "@/components/RelatedStrip";
+
+// tool pages that had no "related tools" links of their own
+const ADD_RELATED = new Set(["unit-converter", "youtube-thumbnail", "text-to-pdf"]);
 import { unstable_cache } from "next/cache";
 import { getExchangeRates } from "@/lib/exchangeRates";
 import { todayISO } from "@/lib/hijri";
@@ -54,7 +58,16 @@ const BASE_TOOLS = new Set([
   "age-calculator",
   "percentage-calculator",
   "format-converter",
-  
+  "youtube-money-calculator",
+  "invoice-generator",
+  "dollar-rate-comparison",
+  "discount-calculator",
+  "tip-calculator",
+  "gpa-calculator",
+  "date-calculator",
+  "pregnancy-calculator",
+  "scientific-calculator",
+
 ]);
 
 // Refreshed hourly, so the server-rendered "today" page does not stay on the build date
@@ -66,7 +79,8 @@ const getTodayInPakistan = unstable_cache(
 
 // Extra server data, fetched only for the tools that need it
 async function getToolProps(baseTool) {
-  if (baseTool === "currency-converter") return { rates: await getExchangeRates() };
+  if (baseTool === "currency-converter" || baseTool === "youtube-money-calculator" || baseTool === "dollar-rate-comparison")
+    return { rates: await getExchangeRates() };
   if (baseTool === "today-islamic-date") return { today: await getTodayInPakistan() };
   return {};
 }
@@ -230,6 +244,7 @@ export default async function ToolPage({ params }) {
       {/* ✅ ToolLoader client pe sahi tool ka chunk load karega */}
       <ToolLoader key={tool} tool={baseTool} seo={pageData} {...toolProps} />
       <ToolGuide slug={tool} />
+      {ADD_RELATED.has(tool) && <RelatedStrip path={"/" + tool} />}
     </>
   );
 }

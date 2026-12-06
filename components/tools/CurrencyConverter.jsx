@@ -7,6 +7,7 @@ import { TOOL_CONTENT } from "@/lib/toolContent";
 import { CURRENCIES, PAIR_AMOUNTS, convertCurrency, formatMoney } from "@/lib/currencies";
 import CurrencyPairExtras from "@/components/CurrencyPairExtras";
 import { getCurrencyExtras } from "@/lib/currencyExtras";
+import CurrencyGuide, { currencyGuideFaqs } from "@/components/CurrencyGuide";
 
 const PAIRS = [
   ["/usd-to-pkr", "USD to PKR"],
@@ -36,7 +37,12 @@ export default function CurrencyConverter({ seo, rates: data }) {
   const slug = seo.canonical.slice(1);
   const extras = rates ? getCurrencyExtras(slug, rates, dateTime(data.updatedAt)) : null;
   const baseContent = TOOL_CONTENT[slug];
-  const content = extras ? { ...baseContent, faqs: [...baseContent.faqs, ...extras.faqs] } : baseContent;
+  const guide = !pair && rates ? { updated: dateTime(data.updatedAt) } : null;
+  const content = extras
+    ? { ...baseContent, faqs: [...baseContent.faqs, ...extras.faqs] }
+    : guide
+      ? { ...baseContent, faqs: [...currencyGuideFaqs(rates, guide.updated), ...baseContent.faqs] }
+      : baseContent;
 
   const select = (label, current, onChange) => (
     <label className="block min-w-0">
@@ -105,6 +111,8 @@ export default function CurrencyConverter({ seo, rates: data }) {
         </div>
       </section>
 
+      {guide && <CurrencyGuide rates={rates} updated={guide.updated} />}
+
       <ToolSections
         benefits={[
           { icon: RefreshCw, color: "#0369A1", title: "Daily Rates", desc: "Reference rates with the last update time shown." },
@@ -115,6 +123,7 @@ export default function CurrencyConverter({ seo, rates: data }) {
         related={[
           ...(pair ? [["/currency-converter", "Currency Converter"]] : []),
           ...PAIRS.filter(([href]) => href !== seo.canonical),
+          ["/dollar-rate-comparison", "Dollar Rate Comparison"],
           ["/unit-converter", "Unit Converter"],
         ]}
         content={content}

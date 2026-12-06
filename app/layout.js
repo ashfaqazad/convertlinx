@@ -1,8 +1,27 @@
 import "./globals.css";
+import "@/styles/theme.css";
+import "@/styles/dark-true-colors.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
+import { trueColorPaths } from "@/lib/darkScope";
 import Script from "next/script";
 import ConsentBanner from "@/components/ConsentBanner";
+import { Plus_Jakarta_Sans, DM_Serif_Display, Fraunces, Sora, JetBrains_Mono } from "next/font/google";
+
+/* Self-hosted fonts (were render-blocking Google Fonts @imports in each CSS file).
+   CSS uses them as var(--font-…), 'Family Name', fallback. */
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
+const dmSerif = DM_Serif_Display({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-dm-serif", preload: false });
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["700", "800"], style: ["normal", "italic"], display: "swap", variable: "--font-fraunces", preload: false });
+const sora = Sora({ subsets: ["latin"], weight: ["700", "800"], display: "swap", variable: "--font-sora", preload: false });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-jetbrains", preload: false });
+const fontVars = [jakarta, dmSerif, fraunces, sora, jetbrains].map((f) => f.variable).join(" ");
 
 export const viewport = {
   width: "device-width",
@@ -155,8 +174,18 @@ const websiteSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVars} suppressHydrationWarning>
       <head>
+        {/* Dark mode: apply the saved choice before first paint (no flash) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var d=document.documentElement;if(localStorage.getItem('clx-theme')==='dark')d.classList.add('dark');if(" +
+              JSON.stringify(trueColorPaths) +
+              ".indexOf(location.pathname.replace(/\\/$/,''))>-1)d.setAttribute('data-clx-true-colors','')}catch(e){}",
+          }}
+        />
+
         {/* ✅ SVG Favicon — browser tab circular logo */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -177,6 +206,8 @@ export default function RootLayout({ children }) {
         <main className="grow">{children}</main>
         <Footer />
         <ConsentBanner />
+        <SiteChrome trueColorPaths={trueColorPaths} />
+
 
         {/* ================= Google Analytics GA4 - convertlinx.com ================= */}
         <Script

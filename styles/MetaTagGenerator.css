@@ -3,13 +3,12 @@
    styles/MetaTagGenerator.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,800;1,700&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .mtg-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #FFFBF7;
   color: #1C1917;
   min-height: 100vh;
@@ -38,7 +37,7 @@
 
 /* ── HERO TEXT ── */
 .mtg-hero-title {
-  font-family: 'Fraunces', serif;
+  font-family: var(--font-fraunces), 'Fraunces', serif;
   font-size: clamp(28px, 4.5vw, 46px);
   font-weight: 800;
   line-height: 1.12;
@@ -84,7 +83,7 @@
 }
 
 /* ── SECTION TYPOGRAPHY ── */
-.mtg-section-title    { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 700; color: #1C1917; }
+.mtg-section-title    { font-family: var(--font-fraunces), 'Fraunces', serif; font-size: 1.65rem; font-weight: 700; color: #1C1917; }
 .mtg-section-subtitle { color: #1C1917; }
 .mtg-body-text        { color: #78716C; }
 .mtg-card-title       { color: #1C1917; }
@@ -110,7 +109,7 @@
   flex-wrap: wrap;
 }
 .mtg-tab {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 16px;
@@ -182,7 +181,7 @@
 .mtg-input,
 .mtg-textarea,
 .mtg-select {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 13px;
   color: #1C1917;
   background: #FAFAF9;
@@ -229,7 +228,7 @@
 .mtg-char-count {
   font-size: 10px;
   font-weight: 600;
-  font-family: 'Plus Jakarta Sans', monospace;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', monospace;
   white-space: nowrap;
   min-width: 48px;
   text-align: right;
@@ -324,7 +323,7 @@
 }
 .mtg-code-output {
   padding: 18px;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--font-jetbrains), 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 12px;
   line-height: 1.8;
   color: #D6D3D1;
@@ -338,7 +337,7 @@
 
 /* ── CODE CARD BUTTONS ── */
 .mtg-btn-sm {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
   font-weight: 700;
   padding: 6px 12px;
@@ -408,7 +407,7 @@
   width: 48px; height: 48px;
   border-radius: 14px;
   background: linear-gradient(135deg, #DC2626, #B45309);
-  font-family: 'Fraunces', serif;
+  font-family: var(--font-fraunces), 'Fraunces', serif;
   font-weight: 800;
   font-size: 1.1rem;
   color: #ffffff;
@@ -496,7 +495,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;

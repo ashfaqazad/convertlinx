@@ -45,6 +45,15 @@ const toolMap = {
   'age-calculator':          dynamic(() => import('@/components/tools/AgeCalculator')),
   'percentage-calculator':   dynamic(() => import('@/components/tools/PercentageCalculator')),
   'format-converter':        dynamic(() => import('@/components/tools/FormatConverter')),
+  'youtube-money-calculator': dynamic(() => import('@/components/tools/YoutubeMoneyCalculator')),
+  'invoice-generator':       dynamic(() => import('@/components/tools/InvoiceGenerator')),
+  'dollar-rate-comparison':  dynamic(() => import('@/components/tools/DollarRateComparison')),
+  'discount-calculator':     dynamic(() => import('@/components/tools/DiscountCalculator')),
+  'tip-calculator':          dynamic(() => import('@/components/tools/TipCalculator')),
+  'gpa-calculator':          dynamic(() => import('@/components/tools/GpaCalculator')),
+  'date-calculator':         dynamic(() => import('@/components/tools/DateCalculator')),
+  'pregnancy-calculator':    dynamic(() => import('@/components/tools/PregnancyCalculator')),
+  'scientific-calculator':   dynamic(() => import('@/components/tools/ScientificCalculator')),
 
 }
 

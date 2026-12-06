@@ -1,0 +1,239 @@
+/* ─────────────────────────────────────────────
+   Sitewide theme
+   Brand = purple/indigo. Actions (buttons that DO something) = amber.
+   Dark mode = html.dark (toggle in navbar, saved in localStorage).
+   ───────────────────────────────────────────── */
+
+:root {
+  --clx-amber: #FBBF24;
+  --clx-amber-hover: #FCD34D;
+  --clx-amber-ink: #042F2E;
+}
+
+/* ── Navbar action pieces ── */
+.clx-nav-cta {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--clx-amber);
+  color: var(--clx-amber-ink);
+  box-shadow: 0 6px 16px -6px rgba(251, 191, 36, 0.6);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.clx-nav-cta:hover,
+.clx-nav-cta.is-current {
+  background: var(--clx-amber-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(251, 191, 36, 0.7);
+}
+
+.clx-nav-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.7);
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.clx-nav-search:hover { border-color: #a5b4fc; color: #4f46e5; }
+.clx-nav-search kbd {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+@media (max-width: 1279px) {
+  .clx-nav-search span,
+  .clx-nav-search kbd { display: none; }
+  .clx-nav-search { width: 36px; padding: 0; justify-content: center; }
+}
+
+.clx-nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.clx-nav-icon-btn:hover { background: rgba(15, 23, 42, 0.05); color: #0f172a; }
+
+/* ─────────────────────────────────────────────
+   DARK MODE
+   Navbar, footer, search and home page are themed by hand.
+   Other pages use the colour-flip filter below, except image/colour
+   tools (lib/darkScope.js) whose body stays light so colours stay true.
+   ───────────────────────────────────────────── */
+html.dark { color-scheme: dark; }
+
+html.dark body { background: #0b1120 !important; color: #cbd5e1; }
+
+/* Tool, blog and info pages each have their own light stylesheet (40+ files).
+   Instead of re-theming every file, dark mode flips their colours with a filter
+   and flips media/colour previews back so photos, canvases and swatches keep
+   their real colours. The home page is themed by hand (HomeContent.css). */
+html.dark:not([data-clx-true-colors]) body > main > :not(.home-page) {
+  /* invert, then soften pure black/white a little */
+  filter: invert(1) hue-rotate(180deg) contrast(0.88);
+}
+html.dark:not([data-clx-true-colors]) body > main > :not(.home-page) :is(img, video, canvas, picture, iframe, embed, object, input[type="color"], [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) {
+  /* flip media back (close to original; vivid colours shift slightly,
+     which is why colour/image tools are excluded via data-clx-true-colors) */
+  filter: contrast(1.13636) hue-rotate(180deg) invert(1);
+}
+/* don't double-flip things nested inside an element that was already flipped back */
+html.dark:not([data-clx-true-colors]) body > main > :not(.home-page) :is(img, video, canvas, picture, iframe, [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) :is(img, video, canvas, picture, iframe, [style*="background-image"], [style*="background-color"], [style*="background: #"], [style*="background:#"], [style*="background: rgb"], [style*="background:rgb"], [style*="gradient("], .clx-keep-colors) {
+  filter: none;
+}
+
+/* ── navbar ── */
+html.dark .clx-nav { background: rgba(11, 17, 32, 0.78) !important; border-color: #1f2937 !important; }
+html.dark .clx-nav .text-slate-600 { color: #cbd5e1 !important; }
+html.dark .clx-nav .bg-indigo-50 { background: rgba(99, 102, 241, 0.2) !important; color: #c7d2fe !important; }
+html.dark .clx-nav [class*="bg-white/[0.97]"] { background: #111827 !important; border-color: #1f2937 !important; }
+html.dark .clx-nav-mobile { background: #0b1120 !important; }
+html.dark .clx-nav-search { background: #111827; border-color: #334155; color: #94a3b8; }
+html.dark .clx-nav-search kbd { background: #1f2937; color: #cbd5e1; }
+html.dark .clx-nav-icon-btn { color: #cbd5e1; }
+html.dark .clx-nav-icon-btn:hover { background: rgba(148, 163, 184, 0.12); color: #fff; }
+html.dark .clx-nav .text-gray-700,
+html.dark .clx-nav .text-gray-800,
+html.dark .clx-nav .text-slate-800 { color: #e2e8f0 !important; }
+html.dark .clx-nav .group:hover .group-hover\:text-gray-900 { color: #fff !important; }
+html.dark .clx-nav .hover\:bg-slate-900\/\[0\.04\]:hover,
+html.dark .clx-nav .hover\:bg-gray-50:hover,
+html.dark .clx-nav .hover\:bg-slate-900\/5:hover { background-color: rgba(148, 163, 184, 0.1) !important; }
+html.dark .clx-nav .bg-red-50 { background: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+html.dark .clx-nav .text-slate-900 { color: #f8fafc !important; }
+
+/* light-bodied tool pages in dark mode: soft frame so the switch isn't harsh */
+html.dark[data-clx-true-colors] body > main { background: #0b1120; }
+
+/* true-colour tool pages: Tailwind utilities and inline colours used in their JSX
+   (their own stylesheets are covered by the generated dark-true-colors.css) */
+html.dark[data-clx-true-colors] main :is(.bg-white, .bg-gray-50, .bg-slate-50, .bg-gray-100, .bg-slate-100) { background-color: #1a2132 !important; }
+html.dark[data-clx-true-colors] main [class*="bg-white/"] { background-color: rgba(26, 33, 50, 0.8) !important; }
+html.dark[data-clx-true-colors] main :is(.text-gray-900, .text-slate-900, .text-gray-800, .text-slate-800, .text-black) { color: #f1f5f9 !important; }
+html.dark[data-clx-true-colors] main :is(.text-gray-700, .text-slate-700, .text-gray-600, .text-slate-600) { color: #cbd5e1 !important; }
+html.dark[data-clx-true-colors] main :is(.text-gray-500, .text-slate-500, .text-gray-400) { color: #94a3b8 !important; }
+html.dark[data-clx-true-colors] main :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-slate-200) { border-color: #273349 !important; }
+html.dark[data-clx-true-colors] main [style*="color:#1a1a2e" i],
+html.dark[data-clx-true-colors] main [style*="color:#111827" i],
+html.dark[data-clx-true-colors] main [style*="color:#0f172a" i],
+html.dark[data-clx-true-colors] main [style*="color:#1f2937" i],
+html.dark[data-clx-true-colors] main [style*="color:#1c1917" i],
+html.dark[data-clx-true-colors] main [style*="color:#292524" i],
+html.dark[data-clx-true-colors] main [style*="color:#374151" i],
+html.dark[data-clx-true-colors] main [style*="color:#334155" i],
+html.dark[data-clx-true-colors] main [style*="color:#44403c" i],
+html.dark[data-clx-true-colors] main [style*="color:#4b5563" i],
+html.dark[data-clx-true-colors] main [style*="color:#475569" i] { color: #f1f5f9 !important; }
+html.dark[data-clx-true-colors] main [style*="color:#57534e" i],
+html.dark[data-clx-true-colors] main [style*="color:#6b7280" i],
+html.dark[data-clx-true-colors] main [style*="color:#64748b" i],
+html.dark[data-clx-true-colors] main [style*="color:#78716c" i] { color: #94a3b8 !important; }
+/* Tailwind accent text: -600..-900 shades are too dark on a dark surface */
+html.dark[data-clx-true-colors] main :is(.text-indigo-600, .text-indigo-700, .text-indigo-800, .text-indigo-900, .hover\:text-indigo-700:hover, .hover\:text-indigo-800:hover) { color: #a5b4fc !important; }
+html.dark[data-clx-true-colors] main :is(.text-violet-600, .text-violet-700, .text-violet-800, .text-violet-900, .hover\:text-violet-700:hover, .hover\:text-violet-800:hover) { color: #c4b5fd !important; }
+html.dark[data-clx-true-colors] main :is(.text-purple-600, .text-purple-700, .text-purple-800, .text-purple-900, .hover\:text-purple-700:hover, .hover\:text-purple-800:hover) { color: #d8b4fe !important; }
+html.dark[data-clx-true-colors] main :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .hover\:text-blue-700:hover, .hover\:text-blue-800:hover) { color: #93c5fd !important; }
+html.dark[data-clx-true-colors] main :is(.text-sky-600, .text-sky-700, .text-sky-800, .text-sky-900, .hover\:text-sky-700:hover, .hover\:text-sky-800:hover) { color: #7dd3fc !important; }
+html.dark[data-clx-true-colors] main :is(.text-cyan-600, .text-cyan-700, .text-cyan-800, .text-cyan-900, .hover\:text-cyan-700:hover, .hover\:text-cyan-800:hover) { color: #67e8f9 !important; }
+html.dark[data-clx-true-colors] main :is(.text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900, .hover\:text-teal-700:hover, .hover\:text-teal-800:hover) { color: #5eead4 !important; }
+html.dark[data-clx-true-colors] main :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900, .hover\:text-emerald-700:hover, .hover\:text-emerald-800:hover) { color: #6ee7b7 !important; }
+html.dark[data-clx-true-colors] main :is(.text-green-600, .text-green-700, .text-green-800, .text-green-900, .hover\:text-green-700:hover, .hover\:text-green-800:hover) { color: #86efac !important; }
+html.dark[data-clx-true-colors] main :is(.text-lime-600, .text-lime-700, .text-lime-800, .text-lime-900, .hover\:text-lime-700:hover, .hover\:text-lime-800:hover) { color: #bef264 !important; }
+html.dark[data-clx-true-colors] main :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .hover\:text-amber-700:hover, .hover\:text-amber-800:hover) { color: #fcd34d !important; }
+html.dark[data-clx-true-colors] main :is(.text-orange-600, .text-orange-700, .text-orange-800, .text-orange-900, .hover\:text-orange-700:hover, .hover\:text-orange-800:hover) { color: #fdba74 !important; }
+html.dark[data-clx-true-colors] main :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900, .hover\:text-red-700:hover, .hover\:text-red-800:hover) { color: #fca5a5 !important; }
+html.dark[data-clx-true-colors] main :is(.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900, .hover\:text-rose-700:hover, .hover\:text-rose-800:hover) { color: #fda4af !important; }
+html.dark[data-clx-true-colors] main :is(.text-pink-600, .text-pink-700, .text-pink-800, .text-pink-900, .hover\:text-pink-700:hover, .hover\:text-pink-800:hover) { color: #f9a8d4 !important; }
+html.dark[data-clx-true-colors] main :is(.text-fuchsia-600, .text-fuchsia-700, .text-fuchsia-800, .text-fuchsia-900, .hover\:text-fuchsia-700:hover, .hover\:text-fuchsia-800:hover) { color: #f0abfc !important; }
+/* Tailwind light tints (-50/-100) become a soft tint of the same hue */
+html.dark[data-clx-true-colors] main :is(.bg-indigo-50, .bg-indigo-100) { background-color: color-mix(in srgb, #6366f1 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-indigo-100, .border-indigo-200) { border-color: color-mix(in srgb, #6366f1 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-violet-50, .bg-violet-100) { background-color: color-mix(in srgb, #8b5cf6 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-violet-100, .border-violet-200) { border-color: color-mix(in srgb, #8b5cf6 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-purple-50, .bg-purple-100) { background-color: color-mix(in srgb, #a855f7 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-purple-100, .border-purple-200) { border-color: color-mix(in srgb, #a855f7 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-blue-50, .bg-blue-100) { background-color: color-mix(in srgb, #3b82f6 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-blue-100, .border-blue-200) { border-color: color-mix(in srgb, #3b82f6 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-sky-50, .bg-sky-100) { background-color: color-mix(in srgb, #0ea5e9 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-sky-100, .border-sky-200) { border-color: color-mix(in srgb, #0ea5e9 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-cyan-50, .bg-cyan-100) { background-color: color-mix(in srgb, #06b6d4 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-cyan-100, .border-cyan-200) { border-color: color-mix(in srgb, #06b6d4 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-teal-50, .bg-teal-100) { background-color: color-mix(in srgb, #14b8a6 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-teal-100, .border-teal-200) { border-color: color-mix(in srgb, #14b8a6 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-emerald-50, .bg-emerald-100) { background-color: color-mix(in srgb, #10b981 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-emerald-100, .border-emerald-200) { border-color: color-mix(in srgb, #10b981 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-green-50, .bg-green-100) { background-color: color-mix(in srgb, #22c55e 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-green-100, .border-green-200) { border-color: color-mix(in srgb, #22c55e 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-lime-50, .bg-lime-100) { background-color: color-mix(in srgb, #84cc16 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-lime-100, .border-lime-200) { border-color: color-mix(in srgb, #84cc16 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-amber-50, .bg-amber-100) { background-color: color-mix(in srgb, #f59e0b 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-amber-100, .border-amber-200) { border-color: color-mix(in srgb, #f59e0b 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-orange-50, .bg-orange-100) { background-color: color-mix(in srgb, #f97316 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-orange-100, .border-orange-200) { border-color: color-mix(in srgb, #f97316 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-red-50, .bg-red-100) { background-color: color-mix(in srgb, #ef4444 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-red-100, .border-red-200) { border-color: color-mix(in srgb, #ef4444 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-rose-50, .bg-rose-100) { background-color: color-mix(in srgb, #f43f5e 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-rose-100, .border-rose-200) { border-color: color-mix(in srgb, #f43f5e 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-pink-50, .bg-pink-100) { background-color: color-mix(in srgb, #ec4899 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-pink-100, .border-pink-200) { border-color: color-mix(in srgb, #ec4899 35%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.bg-fuchsia-50, .bg-fuchsia-100) { background-color: color-mix(in srgb, #d946ef 14%, #111827) !important; }
+html.dark[data-clx-true-colors] main :is(.border-fuchsia-100, .border-fuchsia-200) { border-color: color-mix(in srgb, #d946ef 35%, #111827) !important; }
+
+/* ── Related tools row (components/RelatedStrip.jsx) ── */
+.clx-related { padding: 8px 24px 64px; }
+.clx-related-box {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.7);
+}
+.clx-related-title { font-size: 0.875rem; font-weight: 600; color: #334155; margin: 0 0 12px; }
+.clx-related-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.clx-related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.clx-related-chip:hover { border-color: #a5b4fc; transform: translateY(-1px); }
+
+/* true-colour tool pages: shared pieces outside the tool stylesheets */
+html.dark[data-clx-true-colors] .clx-related-box { background: #1a2132; border-color: #273349; }
+html.dark[data-clx-true-colors] .clx-related-title { color: #e2e8f0; }
+html.dark[data-clx-true-colors] .clx-related-chip { background: #111827; border-color: #334155; color: #c7d2fe; }
+html.dark[data-clx-true-colors] main button:disabled[class*="bg-gray-"],
+html.dark[data-clx-true-colors] .vc-btn:disabled { background: #334155 !important; color: #cbd5e1 !important; }
+
+/* tool page headings: plain words white in dark mode, however the page was
+   opened (gradient words keep their own text-fill colour) */
+html.dark[data-clx-true-colors] main :is(h1, h2) { color: #f1f5f9 !important; }

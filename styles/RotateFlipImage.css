@@ -3,13 +3,12 @@
    styles/RotateFlipImage.css
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@700;800&display=swap');
 
 * { box-sizing: border-box; }
 
 /* ── BASE ── */
 .rfi-page {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   background: #F0F9FF;
   color: #0C1A2E;
   min-height: 100vh;
@@ -38,7 +37,7 @@
 
 /* ── HERO TEXT ── */
 .rfi-hero-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: clamp(28px, 4.5vw, 44px);
   font-weight: 800;
   line-height: 1.12;
@@ -84,7 +83,7 @@
 }
 
 /* ── SECTION TYPOGRAPHY ── */
-.rfi-section-title    { font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 800; color: #0C1A2E; }
+.rfi-section-title    { font-family: var(--font-sora), 'Sora', sans-serif; font-size: 1.6rem; font-weight: 800; color: #0C1A2E; }
 .rfi-section-subtitle { color: #0C1A2E; }
 .rfi-body-text        { color: #64748B; }
 .rfi-card-title       { color: #0C1A2E; }
@@ -219,7 +218,7 @@
   gap: 8px;
 }
 .rfi-ctrl-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 12px 10px;
@@ -253,7 +252,7 @@
   gap: 6px;
 }
 .rfi-preset-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 6px;
@@ -282,7 +281,7 @@
 
 /* ── BUTTONS ── */
 .rfi-btn {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 13px;
   padding: 11px 18px;
@@ -359,7 +358,7 @@
   width: 48px; height: 48px;
   border-radius: 14px;
   background: linear-gradient(135deg, #0369A1, #0891B2);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 800;
   font-size: 1.1rem;
   color: #ffffff;
@@ -447,7 +446,7 @@
   border: 1.5px solid rgba(255,255,255,0.35);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 14px 36px;
