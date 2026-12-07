@@ -17,7 +17,7 @@ const Footer = () => {
               Convert<span style={{ color: '#2DD4BF' }}>Linx</span>
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Free online tools for images, PDFs & files — no signup, no ads, no watermarks.
+              Free online tools for images, PDFs & files — no signup and no watermarks. The site is supported by advertising.
               <br />Just simple stuff that works.
             </p>
 
@@ -128,7 +128,7 @@ const Footer = () => {
             © {year} ConvertLinx • All Rights Reserved • Made with ❤️ for people who hate slow, bloated tools
           </p>
           <p className="text-slate-400 text-xs mt-2">
-            Free tools • No data stored • No tracking • Processed in your browser
+            Free tools • Files are processed in your browser and not stored by us • We use cookies for analytics and advertising, see our <Link href="/privacy-policy" className="underline hover:text-indigo-400">Privacy Policy</Link> • <button type="button" className="underline hover:text-indigo-400" onClick={() => window.dispatchEvent(new Event("cx-open-cookie-settings"))}>Cookie settings</button>
           </p>
 <p className="text-slate-400 text-xs mt-2">
 <a href="https://github.com/ashfaqazad/convertlinx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition">⭐ Star ConvertLinx on GitHub</a>
