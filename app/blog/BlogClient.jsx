@@ -261,6 +261,14 @@ const blogs = [
     slug: "webp-avif-to-jpg-png-guide",
     category: "Image Tools",
   },
+  {
+    title: "What Is a JFIF File? How to Convert JFIF to JPG (Free, 3 Easy Ways)",
+    description:
+      "Why some saved pictures end in .jfif, why sites reject them, and three ways to turn them into JPG without losing quality.",
+    date: "2026-12-07",
+    slug: "what-is-jfif-file-convert-to-jpg",
+    category: "Image Tools",
+  },
 ];
 
 // Newest first

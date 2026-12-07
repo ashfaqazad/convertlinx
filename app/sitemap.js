@@ -46,6 +46,7 @@ const LAST_MODIFIED = {
   "/webp-to-png": "2026-11-28",
   "/avif-to-jpg": "2026-11-28",
   "/blog/webp-avif-to-jpg-png-guide": "2026-11-28",
+  "/blog/what-is-jfif-file-convert-to-jpg": "2026-12-07",
   "/age-calculator": "2026-11-28",
   "/percentage-calculator": "2026-12-06",
   "/discount-calculator": "2026-12-06",
@@ -276,6 +277,7 @@ export default function sitemap() {
 
     // Format converters
     "/blog/webp-avif-to-jpg-png-guide",
+    "/blog/what-is-jfif-file-convert-to-jpg",
   ].map((url) => ({
     url,
     changeFrequency: "weekly",
