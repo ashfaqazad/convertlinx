@@ -3714,8 +3714,8 @@ const blogs = [
   {
     slug: "what-is-jfif-file-convert-to-jpg",
     title: "What Is a JFIF File? How to Convert JFIF to JPG (Free, 3 Easy Ways)",
-    date: "Dec 7, 2026",
-    isoDate: "2026-12-07",
+    date: "Dec 1, 2026",
+    isoDate: "2026-12-01",
     image: "/blog/jfif-to-jpg-converted-result.webp",
     description:
       "JFIF files won't upload or open? Learn what a JFIF file is, why your browser saves images this way, and how to convert JFIF to JPG in seconds without losing quality.",
