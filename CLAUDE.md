@@ -55,6 +55,17 @@ currency and Islamic date tools. The owner writes in Roman Urdu (Urdu in Latin l
 
 Currency pages use `EXCHANGE_RATE_API_URL`; when building offline, point it at a local mock JSON server.
 
+## How the blog works
+
+- Posts live in the `blogs` array in `app/blog/[slug]/page.jsx`; posts from December 2026 on live in
+  `lib/blogPostsDec2026.js` (spread into that array). Index cards: `app/blog/BlogClient.jsx`. Add each post to `app/sitemap.js`.
+- `lib/blogSchema.js` adds Article JSON-LD to every post and FAQPage JSON-LD from the post's own FAQ section
+  (or its `faqs` array, printed with `faqHtml`), so schema always matches the visible FAQs.
+- New posts: 1000-1200 words, 1 H1 (from the title), H2 sections with Tailwind classes (the blog has no typography
+  plugin, so plain `<h2>`/`<ul>` look unstyled), a table, 5 FAQs, "Final thoughts", and real tool screenshots
+  (webp in `public/blog/`, alt text, width and height). No fake mockups, stats or unverified claims.
+- `components/BlogGuideLinks.jsx` shows a "Read the guide" link under matching tool pages.
+
 ## Done so far (all live on main)
 
 - Redesign: amber buttons, tools grid with "Show all", sitewide search (/ and Ctrl+K), dark mode, mobile bottom nav,
@@ -64,7 +75,9 @@ Currency pages use `EXCHANGE_RATE_API_URL`; when building offline, point it at a
 - Currency converter SEO: guide, rate source, FAQs, finance schema.
 - 4 existing pair pages (usd, sar, aed to pkr) plus 8 new ones: GBP, EUR, QAR, KWD, OMR, CAD, AUD, BHD to PKR.
 - Calculators menu: Age, Percentage, Unit Converter, Discount, Tip, GPA, Scientific, Date, Pregnancy.
-  Last commit on main: `fb32937` "Add Date, Pregnancy and Scientific calculators".
+- AdSense readiness (another session): ads.txt, tool guides (`lib/toolGuides.js`), privacy policy, consent banner.
+- Blog: Article + FAQPage schema on every post; new guides: JFIF to JPG, video compression, favicons,
+  electronic vs digital signature, MP4 to MP3, Open Graph tags, static vs dynamic QR codes, Saudi vs Pakistan Islamic date.
 
 ## Next ideas (not started; owner must say which to build)
 
