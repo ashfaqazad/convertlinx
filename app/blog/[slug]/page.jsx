@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { blogSchemas, faqHtml } from "@/lib/blogSchema";
+import { DEC_2026_POSTS } from "@/lib/blogPostsDec2026";
 
 // FAQs for the JFIF guide: shown in the article and used for its FAQPage schema
 const JFIF_FAQS = [
@@ -125,6 +127,8 @@ const blogs = [
   <li><a href="/add-watermark" class="text-teal-600 hover:underline">Add Watermark</a> — add a logo or brand overlay to your marketing images</li>
   <li><a href="/metatag-generator" class="text-teal-600 hover:underline">Meta Tag Generator</a> — make sure the page your QR links to is properly optimized for search and social sharing</li>
 </ul>
+
+<p>Not sure whether a QR code will keep working after you print it? Read <a href="/blog/static-vs-dynamic-qr-codes" class="text-teal-600 hover:underline">static vs dynamic QR codes</a>.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">
@@ -556,6 +560,7 @@ const blogs = [
   <li><a href="/image-converter" class="text-teal-600 hover:underline">Image Converter</a> — convert JPEG/PNG to WebP after compression for maximum performance</li>
   <li><a href="/image-resizer" class="text-teal-600 hover:underline">Image Resizer</a> — resize images to correct dimensions before compression</li>
   <li><a href="/image-cropper" class="text-teal-600 hover:underline">Image Cropper</a> — crop out unnecessary content before compressing to save even more space</li>
+  <li><a href="/blog/how-to-compress-video-for-whatsapp-and-email" class="text-teal-600 hover:underline">How to compress a video</a> — make videos small enough for email and chat apps</li>
 </ul>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
@@ -782,6 +787,7 @@ const blogs = [
   <li><a href="/text-to-pdf" class="text-teal-600 hover:underline">Text to PDF</a> — create a PDF document to add your signature to</li>
   <li><a href="/image-compressor" class="text-teal-600 hover:underline">Image Compressor</a> — reduce the signature PNG file size if needed for email attachments</li>
   <li><a href="/add-watermark" class="text-teal-600 hover:underline">Add Watermark</a> — add your logo or signature as a watermark overlay on images</li>
+  <li><a href="/blog/electronic-signature-vs-digital-signature" class="text-teal-600 hover:underline">Electronic vs digital signature</a> — what each one proves and when you need a certificate</li>
 </ul>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
@@ -2230,6 +2236,7 @@ const blogs = [
   <li><a href="/word-counter" class="text-teal-600 hover:underline">Word Counter</a> — check your meta description character count before generating</li>
   <li><a href="/text-to-slug" class="text-teal-600 hover:underline">Text to Slug</a> — generate clean URL slugs for your canonical URLs</li>
   <li><a href="/qr-generator" class="text-teal-600 hover:underline">QR Code Generator</a> — create QR codes linking to your optimized pages</li>
+  <li><a href="/blog/open-graph-tags-social-preview-checker" class="text-teal-600 hover:underline">Open Graph tags explained</a> — check how your link looks when it is shared</li>
 </ul>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
@@ -2329,6 +2336,7 @@ const blogs = [
   <li><a href="/case-converter" class="text-teal-600 hover:underline">Case Converter</a> — normalize capitalization before TTS conversion</li>
   <li><a href="/lorem-ipsum" class="text-teal-600 hover:underline">Lorem Ipsum Generator</a> — test TTS voice quality with sample text</li>
   <li><a href="/text-to-pdf" class="text-teal-600 hover:underline">Text to PDF</a> — create the text document to accompany your audio</li>
+  <li><a href="/blog/convert-mp4-to-mp3-audio-converter-guide" class="text-teal-600 hover:underline">MP4 to MP3 guide</a> — keep only the sound from a video and pick the right audio format</li>
 </ul>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
@@ -3113,6 +3121,7 @@ const blogs = [
   <li><a href="/image-cropper" class="text-teal-600 hover:underline">Image Cropper</a> — cut out only the part you need</li>
   <li><a href="/heic-to-jpg" class="text-teal-600 hover:underline">HEIC to JPG</a> — open iPhone photos anywhere</li>
   <li><a href="/image-to-text" class="text-teal-600 hover:underline">Image to Text (OCR)</a> — extract text from a picture</li>
+  <li><a href="/blog/png-to-ico-favicon-sizes-guide" class="text-teal-600 hover:underline">How to make a favicon</a> — PNG to ICO and the favicon sizes a website needs</li>
 </ul>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
@@ -3334,6 +3343,8 @@ const blogs = [
 <p><strong>Can I convert dates from before the Hijri calendar began?</strong> No. Year 1 of the Hijri calendar corresponds to the year of the Hijra, 622 CE. Earlier dates have no Hijri equivalent.</p>
 
 <p>For today's date alone, open <a href="/today-islamic-date" class="text-teal-600 hover:underline">Today Islamic Date</a>. To check a birthday against both calendars, combine the converter with the <a href="/age-calculator" class="text-teal-600 hover:underline">Age Calculator</a>.</p>
+
+<p>Wondering why the Islamic date in Saudi Arabia and Pakistan can be a day apart? See <a href="/blog/islamic-date-saudi-arabia-vs-pakistan" class="text-teal-600 hover:underline">why the Islamic date can differ by a day</a>.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-8 text-center my-12">
   <p class="text-xl font-semibold text-teal-800 mb-4">
@@ -3829,7 +3840,7 @@ const blogs = [
 
 <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-3">Frequently asked questions</h2>
 
-${JFIF_FAQS.map((f) => `<p><strong>${f.q}</strong><br />${f.a}</p>`).join("\n\n")}
+${faqHtml(JFIF_FAQS)}
 
 <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-3">Final thoughts</h2>
 
@@ -3850,6 +3861,7 @@ ${JFIF_FAQS.map((f) => `<p><strong>${f.q}</strong><br />${f.a}</p>`).join("\n\n"
     `,
   },
 
+  ...DEC_2026_POSTS,
 ];
 
 // ── Metadata ──
@@ -3888,38 +3900,11 @@ export default async function BlogPost({ params }) {
 
   if (!blog) return notFound();
 
-  const url = `https://convertlinx.com/blog/${slug}`;
-  // Article and FAQPage schema, only for posts that define faqs
-  const schema = blog.faqs
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: blog.title,
-          description: blog.description,
-          datePublished: blog.isoDate,
-          dateModified: blog.isoDate,
-          mainEntityOfPage: url,
-          url,
-          image: blog.image ? `https://convertlinx.com${blog.image}` : undefined,
-          author: { "@type": "Organization", name: "ConvertLinx", url: "https://convertlinx.com" },
-          publisher: { "@type": "Organization", name: "ConvertLinx", url: "https://convertlinx.com" },
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: blog.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        },
-      ]
-    : null;
+  const schema = blogSchemas(blog);
 
   return (
     <main className="max-w-4xl mx-auto py-8 px-4">
-      {schema && (
+      {(
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       )}
       <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 leading-tight">

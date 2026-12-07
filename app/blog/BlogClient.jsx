@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { DEC_2026_CARDS } from "@/lib/blogPostsDec2026";
 
 // type Blog = {
 //   title: string;
@@ -269,6 +270,7 @@ const blogs = [
     slug: "what-is-jfif-file-convert-to-jpg",
     category: "Image Tools",
   },
+  ...DEC_2026_CARDS.map((c) => ({ ...c, date: "2026-12-07" })),
 ];
 
 // Newest first
