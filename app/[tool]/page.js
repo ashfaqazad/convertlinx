@@ -146,7 +146,7 @@ export async function generateMetadata({ params }) {
   return {
     metadataBase: new URL(SITE_URL),
 
-    title: pageData.title,
+    title: pageData.absoluteTitle ? { absolute: pageData.title } : pageData.title,
     description: pageData.description,
     keywords: pageData.keywords,
 

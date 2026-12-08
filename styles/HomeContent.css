@@ -1334,3 +1334,18 @@ html.dark .home-tool-link { color: #e2e8f0 !important; border-top-color: #1f2937
 html.dark .home-tool-card:hover .home-tool-link { color: var(--accent) !important; }
 html.dark .home-page :is(h2, h3, .home-tool-title, .home-feature-title, .home-tools-title, .home-seo-title) { color: #f1f5f9; }
 html.dark .home-page .home-hero-title { color: #f8fafc; }
+
+/* ── Currency rates strip ── */
+.home-rates { padding: 40px 24px; border-top: 1px solid rgba(99,102,241,0.08); }
+.home-rates-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.home-rates-text { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+.home-rates-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-rates-link {
+  display: inline-flex; padding: 8px 16px; border-radius: 999px; font-size: 0.875rem; font-weight: 600;
+  border: 1px solid #BAE6FD; background: #F0F9FF; color: #0369A1; text-decoration: none;
+}
+.home-rates-link:hover { background: #E0F2FE; }
+.home-rates-all { border-color: #E5E7EB; background: transparent; color: var(--ink); }
+html.dark .home-rates { border-top-color: #1f2937; }
+html.dark .home-rates-link { background: rgba(3,105,161,0.15); border-color: rgba(56,189,248,0.35); color: #7dd3fc; }
+html.dark .home-rates-all { background: transparent; border-color: #374151; color: var(--ink); }

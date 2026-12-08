@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowRightLeft, RefreshCw, Globe, ShieldCheck } from "lucide-react";
 import { ToolHero, ToolSections, CopyButton, Block } from "@/components/ToolSections";
 import { TOOL_CONTENT } from "@/lib/toolContent";
-import { CURRENCIES, PAIR_AMOUNTS, convertCurrency, formatMoney } from "@/lib/currencies";
+import { CURRENCIES, PAIR_AMOUNTS, convertCurrency, formatMoney, ratesFreshness } from "@/lib/currencies";
 import CurrencyPairExtras from "@/components/CurrencyPairExtras";
 import { getCurrencyExtras } from "@/lib/currencyExtras";
 import CurrencyGuide, { currencyGuideFaqs } from "@/components/CurrencyGuide";
@@ -13,6 +14,21 @@ const PAIRS = [
   ["/usd-to-pkr", "USD to PKR"],
   ["/sar-to-pkr", "SAR to PKR"],
   ["/aed-to-pkr", "AED to PKR"],
+];
+
+// "Popular conversions" on the main converter: every pair page, with descriptive anchors
+const POPULAR = [
+  ["/usd-to-pkr", "USD to PKR rate today"],
+  ["/sar-to-pkr", "SAR to PKR rate today"],
+  ["/aed-to-pkr", "AED to PKR rate today"],
+  ["/gbp-to-pkr", "GBP to PKR (British pound)"],
+  ["/eur-to-pkr", "EUR to PKR (euro)"],
+  ["/qar-to-pkr", "QAR to PKR (Qatari riyal)"],
+  ["/kwd-to-pkr", "KWD to PKR (Kuwaiti dinar)"],
+  ["/omr-to-pkr", "OMR to PKR (Omani rial)"],
+  ["/bhd-to-pkr", "BHD to PKR (Bahraini dinar)"],
+  ["/cad-to-pkr", "CAD to PKR (Canadian dollar)"],
+  ["/aud-to-pkr", "AUD to PKR (Australian dollar)"],
 ];
 
 const dateTime = (ms) =>
@@ -24,9 +40,13 @@ export default function CurrencyConverter({ seo, rates: data }) {
   const [from, setFrom] = useState(seo.fromCurrency || "USD");
   const [to, setTo] = useState(seo.toCurrency || "PKR");
   const [stale, setStale] = useState(false);
+  // Server HTML shows the exact date; "today" / "yesterday" is added in the browser,
+  // where the real current time is known.
+  const [fresh, setFresh] = useState(data ? ratesFreshness(data.updatedAt, Infinity) : "");
 
   useEffect(() => {
     setStale(Boolean(data) && Date.now() - data.updatedAt > 48 * 60 * 60 * 1000);
+    if (data) setFresh(ratesFreshness(data.updatedAt));
   }, [data]);
 
   const rates = data?.rates;
@@ -57,8 +77,8 @@ export default function CurrencyConverter({ seo, rates: data }) {
     <main className="uc-page dc-page dc-currency">
       <ToolHero
         crumb={seo.breadcrumb || "Currency Converter"}
-        title={pair ? seo.h1 : "Currency"}
-        accent={pair ? "" : "Converter"}
+        title={pair ? seo.h1 : "Currency Converter:"}
+        accent={pair ? "" : "USD, SAR, AED to PKR"}
         intro={seo.intro || "Convert US dollars, Saudi riyals, UAE dirhams, Pakistani rupees and more with daily reference rates."}
       />
 
@@ -93,6 +113,7 @@ export default function CurrencyConverter({ seo, rates: data }) {
                     <div className="uc-result-number">{`${formatMoney(result)} ${to}`}</div>
                     <p className="uc-result-unit">{`${formatMoney(value)} ${from} = ${formatMoney(result)} ${to}`}</p>
                     {value !== 1 && <p className="uc-result-unit">{`1 ${from} = ${formatMoney(unit)} ${to}`}</p>}
+                    <p className="dc-fresh">{fresh}</p>
                     <CopyButton text={`${formatMoney(value)} ${from} = ${formatMoney(result)} ${to}`} />
                   </div>
                 )}
@@ -110,6 +131,19 @@ export default function CurrencyConverter({ seo, rates: data }) {
           )}
         </div>
       </section>
+
+      {!pair && (
+        <section className="uc-section-main pb-10 px-6">
+          <nav aria-label="Popular conversions" className="max-w-2xl mx-auto">
+            <p className="dc-popular-title">Popular conversions</p>
+            <div className="flex flex-wrap gap-2">
+              {POPULAR.map(([href, label]) => (
+                <Link key={href} href={href} className="dc-chip">{label}</Link>
+              ))}
+            </div>
+          </nav>
+        </section>
+      )}
 
       {guide && <CurrencyGuide rates={rates} updated={guide.updated} />}
 
@@ -131,6 +165,11 @@ export default function CurrencyConverter({ seo, rates: data }) {
         ctaTitle="Convert another amount"
         ctaText="Free, no signup. Check the final rate with your provider before you send money."
       >
+        {extras?.intro && (
+          <Block title={extras.introTitle}>
+            <p>{extras.intro}</p>
+          </Block>
+        )}
         {pair && rates && (
           <Block title={`${seo.fromCurrency} to ${seo.toCurrency} conversion table`}>
             <div className="dc-table-wrap">

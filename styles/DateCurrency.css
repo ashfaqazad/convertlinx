@@ -197,6 +197,10 @@
 }
 .dc-chip:hover { background: #fff; }
 
+/* freshness line under the currency result, worked out from the feed's timestamp */
+.dc-fresh { font-size: 0.8rem; font-weight: 500; color: rgba(255, 255, 255, 0.78); margin-top: 8px; }
+.dc-popular-title { font-size: 0.95rem; font-weight: 700; color: var(--dc-main); margin-bottom: 10px; }
+
 .dc-swap-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; }
 @media (max-width: 520px) {
   .dc-swap-row { grid-template-columns: minmax(0, 1fr); }

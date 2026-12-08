@@ -1340,6 +1340,22 @@ export default function HomeContent() {
           </div>
         </section>
 
+        {/* ── CURRENCY RATES (no heading tag: keeps the page's h1/h2 outline unchanged) ── */}
+        <section className="home-rates" aria-label="Currency rates">
+          <div className="home-container home-rates-inner">
+            <div>
+              <span className="home-how-kicker">Currency rates</span>
+              <p className="home-rates-text">Daily reference rates to Pakistani rupees, with the update time shown.</p>
+            </div>
+            <div className="home-rates-links">
+              <Link href="/usd-to-pkr" className="home-rates-link">USD to PKR rate today</Link>
+              <Link href="/sar-to-pkr" className="home-rates-link">SAR to PKR rate today</Link>
+              <Link href="/aed-to-pkr" className="home-rates-link">AED to PKR rate today</Link>
+              <Link href="/currency-converter" className="home-rates-link home-rates-all">All currencies</Link>
+            </div>
+          </div>
+        </section>
+
         {/* ── SEO CONTEXTUAL CONTENT ── */}
         <section className="home-seo-wrap">
           <div className="home-seo-box">
