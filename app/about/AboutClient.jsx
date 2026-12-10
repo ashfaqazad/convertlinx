@@ -342,6 +342,31 @@ export default function About() {
           </div>
         </section>
 
+        {/* ───────── Who runs ConvertLinx ───────── */}
+        <section className="mx-auto max-w-6xl px-4 pt-24">
+          <div className="max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">
+              Who runs ConvertLinx
+            </p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              Ashfaque Ahmed
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-600">
+              ConvertLinx is built and run by Ashfaque Ahmed, a web developer
+              based in Hyderabad, Pakistan. He builds and maintains every tool on
+              the site, and many of them, such as the currency and Islamic date
+              tools, started from everyday needs in Pakistan.
+            </p>
+            <p className="mt-3 leading-relaxed text-slate-600">
+              Questions or feedback reach him directly through the{" "}
+              <Link href="/contact" className="font-medium text-indigo-600 hover:underline">
+                contact page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
         {/* ───────── Tools directory ───────── */}
         <section className="mx-auto max-w-6xl px-4 py-24">
           <div className="max-w-2xl">
