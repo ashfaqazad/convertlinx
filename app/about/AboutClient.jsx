@@ -111,7 +111,7 @@ const timeline = [
   },
   {
     title: "Today",
-    text: "A growing library of 45+ free tools, improved continuously and shaped by feedback from the people who use them.",
+    text: "A growing library of 53 free tools, improved continuously and shaped by feedback from the people who use them.",
   },
 ];
 

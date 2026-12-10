@@ -1,14 +1,26 @@
 // Contact form endpoint.
 //
-// Sends the message to your inbox through Resend's REST API (no extra npm
-// package needed). Configure these environment variables on your host
-// (and in .env.local for local testing):
+// Sends the message to your inbox by SMTP (used when SMTP_HOST is set), or else
+// through Resend's REST API. Set the variables on Vercel (Settings > Environment
+// Variables), never in the code.
+//
+// SMTP (for example Gmail: host smtp.gmail.com, port 465, user = your Gmail
+// address, pass = a Google "App password", not your normal password):
+//   SMTP_HOST             e.g. smtp.gmail.com
+//   SMTP_PORT             optional – default 465 (SSL); 587 uses STARTTLS
+//   SMTP_USER             the mailbox login
+//   SMTP_PASS             its password / app password (keep it secret)
+//   SMTP_FROM             optional – sender, default: SMTP_USER
+//
+// Resend (used only when SMTP_HOST is not set):
 //
 //   RESEND_API_KEY        required  – your Resend API key (keep it secret)
 //   CONTACT_TO_EMAIL      optional  – where messages go (default: support@convertlinx.com)
 //   CONTACT_FROM_EMAIL    optional  – verified sender, e.g. "ConvertLinx <contact@convertlinx.com>"
 //                                     (default: Resend's test sender, which can only
 //                                     deliver to the email address of your Resend account)
+
+import nodemailer from "nodemailer";
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "support@convertlinx.com";
 const FROM_EMAIL =
@@ -101,19 +113,8 @@ export async function POST(request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("[contact] RESEND_API_KEY is not set; message not sent.");
-    return json(
-      {
-        success: false,
-        error:
-          "Messages are temporarily unavailable. Please email support@convertlinx.com.",
-      },
-      503
-    );
-  }
-
+  const subject = `[ConvertLinx] ${topic} from ${name}`;
+  const text = `Topic: ${topic}\nName: ${name}\nEmail: ${email}\n\n${message}`;
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#0f172a">
       <h2 style="margin:0 0 12px">New message from ConvertLinx</h2>
@@ -123,6 +124,47 @@ export async function POST(request) {
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0" />
       <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
     </div>`;
+
+  if (process.env.SMTP_HOST) {
+    const port = Number(process.env.SMTP_PORT) || 465;
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port,
+        secure: port === 465,
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        connectionTimeout: 10000,
+      });
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || `ConvertLinx <${process.env.SMTP_USER}>`,
+        to: TO_EMAIL,
+        replyTo: `${name} <${email}>`,
+        subject,
+        text,
+        html,
+      });
+      return json({ success: true });
+    } catch (err) {
+      console.error("[contact] SMTP send failed", err?.code, err?.message);
+      return json(
+        { success: false, error: "Could not send your message. Please try again." },
+        502
+      );
+    }
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("[contact] Neither SMTP_HOST nor RESEND_API_KEY is set; message not sent.");
+    return json(
+      {
+        success: false,
+        error:
+          "Messages are temporarily unavailable. Please email support@convertlinx.com.",
+      },
+      503
+    );
+  }
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -135,9 +177,9 @@ export async function POST(request) {
         from: FROM_EMAIL,
         to: [TO_EMAIL],
         reply_to: email,
-        subject: `[ConvertLinx] ${topic} from ${name}`,
+        subject,
         html,
-        text: `Topic: ${topic}\nName: ${name}\nEmail: ${email}\n\n${message}`,
+        text,
       }),
     });
 
