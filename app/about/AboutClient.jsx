@@ -111,7 +111,7 @@ const timeline = [
   },
   {
     title: "Today",
-    text: "A growing library of 35+ free tools, improved continuously and shaped by feedback from the people who use them.",
+    text: "A growing library of 45+ free tools, improved continuously and shaped by feedback from the people who use them.",
   },
 ];
 
@@ -320,8 +320,8 @@ export default function About() {
                 Made by someone who needed these tools
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600">
-                ConvertLinx is built and maintained by an independent
-                developer. Every decision comes from using these tools in real
+                ConvertLinx is built and maintained by Ashfaque Ahmed, an
+                independent developer. Every decision comes from using these tools in real
                 life, not from a growth dashboard.
               </p>
             </div>
@@ -351,6 +351,14 @@ export default function About() {
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
               Ashfaque Ahmed
             </h2>
+            <a
+              href="https://ashfaqdev.vercel.app"
+              target="_blank"
+              rel="noopener"
+              className="mt-1 inline-block text-sm font-medium text-indigo-600 hover:underline"
+            >
+              Portfolio: ashfaqdev.vercel.app
+            </a>
             <p className="mt-4 leading-relaxed text-slate-600">
               ConvertLinx is built and run by Ashfaque Ahmed, a web developer
               based in Hyderabad, Pakistan. He builds and maintains every tool on
