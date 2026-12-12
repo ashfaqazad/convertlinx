@@ -1,7 +1,7 @@
 import ContactClient from "./ContactClient";
 
 export const metadata = {
-  title: "Contact ConvertLinx - Support and Feedback for Free Online Tools",
+  title: { absolute: "Contact ConvertLinx – Support & Feedback" },
   description:
     "Questions, bug reports or tool requests? Send a message through the form or email support@convertlinx.com. Every message to ConvertLinx is read.",
 

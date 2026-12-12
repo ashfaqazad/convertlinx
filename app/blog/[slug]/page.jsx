@@ -150,6 +150,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "how-to-create-strong-password-online",
+    metaTitle: "How to Create Strong Passwords – Free Generator",
     title: "How to Create Strong Passwords Instantly — Free Password Generator",
     date: "Dec 3, 2025",
     description:
@@ -258,6 +259,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "free-online-unit-converter-guide",
+    metaTitle: "Free Online Unit Converter – Length, Weight & More",
     title: "Free Online Unit Converter — Convert Length, Weight, Temperature & More Instantly",
     date: "Dec 4, 2025",
     description:
@@ -364,6 +366,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "download-youtube-thumbnail-hd-free",
+    metaTitle: "How to Download YouTube Thumbnails in HD Free",
     title: "How to Download YouTube Thumbnails in HD — Free, One Click, No Signup",
     date: "Dec 5, 2025",
     description:
@@ -478,6 +481,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "compress-images-without-losing-quality",
+    metaTitle: "How to Compress Images Without Losing Quality",
     title: "How to Compress Images Without Losing Quality — Free Online Image Compressor",
     date: "Dec 6, 2025",
     description:
@@ -583,6 +587,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "extract-text-from-image-ocr-free",
+    metaTitle: "How to Extract Text from Images Free – OCR Tool",
     title: "How to Extract Text from Images Online Free — AI-Powered OCR Tool",
     date: "Dec 7, 2025",
     description:
@@ -695,6 +700,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "create-digital-signature-online-free",
+    metaTitle: "Free Online Signature Maker – Create & Download",
     title: "Free Online Signature Maker — Create & Download Digital Signatures Instantly",
     date: "Dec 8, 2025",
     description:
@@ -810,6 +816,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "convert-heic-to-jpg-free-online",
+    metaTitle: "How to Convert HEIC to JPG Free (iPhone Photos)",
     title: "How to Convert HEIC to JPG Free Online — iPhone Photos Made Compatible",
     date: "Dec 9, 2025",
     description:
@@ -915,6 +922,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "convert-text-to-pdf-online-free",
+    metaTitle: "How to Convert Text to PDF Online Free",
     title: "How to Convert Text to PDF Instantly — Free Online Text to PDF Converter",
     date: "Dec 10, 2025",
     description:
@@ -1022,6 +1030,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "convert-image-format-online-free",
+    metaTitle: "Convert Images to Any Format Free – JPG, PNG, WebP",
     title: "Convert Images to Any Format Free — JPG, PNG, WebP, HEIC & More",
     date: "Dec 11, 2025",
     description:
@@ -1120,6 +1129,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "resize-image-online-free-tool",
+    metaTitle: "How to Resize Images Online Free – Width & Height",
     title: "How to Resize Images Online Free — Change Width, Height & Dimensions Instantly",
     date: "Dec 12, 2025",
     description:
@@ -1237,6 +1247,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "crop-image-online-free-tool",
+    metaTitle: "How to Crop Images Online Free – Cut & Trim Photos",
     title: "How to Crop Images Online Free — Cut, Trim & Resize Photos Instantly",
     date: "Dec 13, 2025",
     description:
@@ -1340,6 +1351,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "free-online-word-counter-tool",
+    metaTitle: "Free Online Word Counter – Words, Characters & Time",
     title: "Free Online Word Counter — Count Words, Characters, Sentences & Reading Time",
     date: "Dec 14, 2025",
     description:
@@ -1443,6 +1455,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "text-case-converter-uppercase-lowercase",
+    metaTitle: "Free Case Converter – UPPERCASE, lowercase & Title",
     title: "Free Online Case Converter — Convert Text to UPPERCASE, lowercase, Title Case & More",
     date: "Dec 15, 2025",
     description:
@@ -1546,6 +1559,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "base64-encode-decode-online-free",
+    metaTitle: "Free Base64 Encoder & Decoder Online",
     title: "Free Base64 Encoder & Decoder Online — Encode and Decode Text & Images",
     date: "Dec 16, 2025",
     description:
@@ -1650,6 +1664,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "json-formatter-validator-online-free",
+    metaTitle: "Free JSON Formatter & Validator Online",
     title: "Free Online JSON Formatter & Validator — Beautify, Minify & Fix JSON",
     date: "Dec 17, 2025",
     description:
@@ -1752,6 +1767,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "lorem-ipsum-generator-free-placeholder-text",
+    metaTitle: "Free Lorem Ipsum Generator – Placeholder Text Tool",
     title: "Free Lorem Ipsum Generator — Generate Placeholder Text for Designs & Layouts",
     date: "Dec 18, 2025",
     description:
@@ -1862,6 +1878,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "online-color-picker-hex-rgb-hsl",
+    metaTitle: "Free Online Color Picker – HEX, RGB & HSL Codes",
     title: "Free Online Color Picker — Get HEX, RGB, HSL & Color Codes Instantly",
     date: "Dec 19, 2025",
     description:
@@ -1957,6 +1974,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "add-watermark-to-image-online-free",
+    metaTitle: "How to Add a Watermark to Images Online Free",
     title: "How to Add a Watermark to Images Online Free — Text & Logo Watermarks",
     date: "Dec 20, 2025",
     description:
@@ -2053,6 +2071,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "rotate-flip-image-online-free",
+    metaTitle: "How to Rotate and Flip Images Online Free",
     title: "How to Rotate and Flip Images Online Free — Fix Photo Orientation Instantly",
     date: "Dec 21, 2025",
     description:
@@ -2140,6 +2159,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "free-meta-tag-generator-seo-tool",
+    metaTitle: "Free Meta Tag Generator – SEO & Open Graph Tags",
     title: "Free Meta Tag Generator — Create SEO & Open Graph Tags Instantly",
     date: "Dec 22, 2025",
     description:
@@ -2259,6 +2279,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "free-text-to-speech-converter-online",
+    metaTitle: "Free Online Text to Speech – Convert Text to Audio",
     title: "Free Online Text to Speech — Convert Text to Audio Instantly",
     date: "Dec 23, 2025",
     description:
@@ -2359,6 +2380,7 @@ const blogs = [
   // ─────────────────────────────────────────────
   {
     slug: "text-to-url-slug-converter-free",
+    metaTitle: "Free Text to URL Slug Converter – SEO Slugs",
     title: "Free Text to URL Slug Converter — Create SEO-Friendly Slugs Instantly",
     date: "Dec 24, 2025",
     description:
@@ -2717,6 +2739,8 @@ const blogs = [
 
 {
   slug: "best-free-image-converter-utility-tools",
+  metaTitle: "5 Best Free Image Converter & Utility Tools in 2026",
+  metaDescription: "Need to convert HEIC, WebP, PNG or JPG without signup or watermarks? We compared the 5 best free image and utility tools for 2026.",
   title: "5 Best Free Online Image Converter & Utility Tools in 2026",
   date: "Oct 11, 2026",
   description:
@@ -3008,6 +3032,7 @@ const blogs = [
 
 {
     slug: "image-converter",
+    metaTitle: "Image Converter Guide: JPG, PNG, WebP & HEIC",
     title: "Image Converter Guide: How to Convert Image Formats Online (JPG, PNG, WebP, HEIC)",
     date: "Oct 18, 2026",
     description:
@@ -3141,6 +3166,7 @@ const blogs = [
 
 {
     slug: "remove-bg-alternative-free",
+    metaDescription: "remove.bg's standalone site closed on 1 Dec 2026. Here is a free alternative that removes image backgrounds in your browser, no signup.",
     title: "remove.bg Alternative: Free, No-Upload BG Remover",
     date: "Nov 20, 2026",
     description:
@@ -3713,6 +3739,8 @@ const blogs = [
 
   {
     slug: "what-is-jfif-file-convert-to-jpg",
+    metaTitle: "What Is a JFIF File? How to Convert JFIF to JPG Free",
+    metaDescription: "JFIF files won't open or upload? Learn what a JFIF file is and how to convert JFIF to JPG in seconds without losing quality.",
     title: "What Is a JFIF File? How to Convert JFIF to JPG (Free, 3 Easy Ways)",
     date: "Dec 1, 2026",
     isoDate: "2026-12-01",
@@ -3871,8 +3899,10 @@ export async function generateMetadata({ params }) {
   if (!blog) return notFound();
 
   return {
-    title: blog.title,
-    description: blog.description,
+    // metaTitle / metaDescription change only <title> and the meta description;
+    // the H1, og and Article schema keep title / description.
+    title: blog.metaTitle ? { absolute: blog.metaTitle } : blog.title,
+    description: blog.metaDescription || blog.description,
     keywords: blog.keywords,
     alternates: {
       canonical: `https://convertlinx.com/blog/${slug}`,

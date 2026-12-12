@@ -146,8 +146,12 @@ export async function generateMetadata({ params }) {
   return {
     metadataBase: new URL(SITE_URL),
 
-    title: pageData.absoluteTitle ? { absolute: pageData.title } : pageData.title,
-    description: pageData.description,
+    // metaTitle / metaDescription change only <title> and the meta description
+    // (no "| ConvertLinx" suffix); og, H1 and schema keep title / description.
+    title: pageData.metaTitle
+      ? { absolute: pageData.metaTitle }
+      : pageData.absoluteTitle ? { absolute: pageData.title } : pageData.title,
+    description: pageData.metaDescription || pageData.description,
     keywords: pageData.keywords,
 
     alternates: {

@@ -7,7 +7,7 @@ export const metadata = {
   title: "ConvertLinx - Free Online Converter & Utility Tools",
 
   description:
-    "ConvertLinx is a free online toolkit with powerful utilities — QR code generator, password generator, unit converter, YouTube thumbnail downloader, image compressor, image to text (OCR), signature maker, HEIC to JPG, text to PDF, image converter, image resizer, and image cropper. All tools are fast, private, and free.",
+    "Free online toolkit: QR code generator, image compressor, image to text OCR, signature maker, HEIC to JPG, unit converter and more. Fast and private.",
 
   keywords: [
     "ConvertLinx",
