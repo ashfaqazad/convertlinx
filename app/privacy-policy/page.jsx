@@ -31,6 +31,7 @@ export default function PrivacyPolicy() {
 
       <div className="max-w-3xl mx-auto px-6 py-10 text-gray-800 leading-relaxed">
         <h1 className="text-3xl font-bold mb-6 text-center">Privacy Policy</h1>
+        <p className="mb-6 text-center text-sm text-gray-500">Last updated: December 13, 2026</p>
 
         <p className="mb-4">
           Welcome to ConvertLinx. Your privacy is very important to us. This Privacy

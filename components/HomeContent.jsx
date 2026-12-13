@@ -1265,15 +1265,18 @@ export default function HomeContent() {
                         {isPopular && (
                           <span className="home-pop-badge">★ Popular</span>
                         )}
-                        <span
-                          className="home-tag-badge"
-                          style={{
-                            background: `${tool.accent}12`,
-                            color: tool.accent,
-                          }}
-                        >
-                          {tool.tag}
-                        </span>
+                        {/* skip the tag when it would repeat the Popular badge */}
+                        {!(isPopular && tool.tag === "Popular") && (
+                          <span
+                            className="home-tag-badge"
+                            style={{
+                              background: `${tool.accent}12`,
+                              color: tool.accent,
+                            }}
+                          >
+                            {tool.tag}
+                          </span>
+                        )}
                       </div>
                     </div>
 

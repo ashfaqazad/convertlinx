@@ -17,6 +17,12 @@ const nextConfig = {
         destination: "/:slug*",
         permanent: true,
       },
+      // Old blog URL that 404s: send it to the Password Generator tool
+      {
+        source: "/blog/password-gen",
+        destination: "/password-gen",
+        statusCode: 301,
+      },
     ];
   },
 };

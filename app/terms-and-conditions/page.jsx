@@ -35,6 +35,7 @@ export default function TermsAndConditions() {
 
       <div className="max-w-3xl mx-auto px-6 py-10 text-gray-800 leading-relaxed">
         <h1 className="text-3xl font-bold mb-6 text-center">Terms and Conditions</h1>
+        <p className="mb-6 text-center text-sm text-gray-500">Last updated: December 13, 2026</p>
 
         <p className="mb-4">
           Welcome to ConvertLinx. By accessing or using our website, you agree to be
@@ -92,6 +93,9 @@ export default function TermsAndConditions() {
             Advertising Policies
           </a>.
         </p>
+
+        <h2 className="text-xl font-semibold mt-6 mb-2">Governing Law</h2>
+        <p className="mb-4">These terms are governed by the laws of Pakistan.</p>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">Changes to These Terms</h2>
         <p className="mb-4">

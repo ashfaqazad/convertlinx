@@ -215,7 +215,7 @@ export default function About() {
               Built around how you actually work
             </h2>
             <p className="mt-3 text-slate-600">
-              Four ideas shape every tool on the site.
+              Five ideas shape every tool on the site.
             </p>
           </div>
 
@@ -321,7 +321,11 @@ export default function About() {
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600">
                 ConvertLinx is built and maintained by Ashfaque Ahmed, an
-                independent developer. Every decision comes from using these tools in real
+                independent developer from Pakistan (
+                <a href="https://github.com/ashfaqazad" target="_blank" rel="noopener noreferrer" className="font-medium text-indigo-600 underline hover:text-indigo-700">GitHub</a>
+                {" · "}
+                <a href="https://ashfaqdev.vercel.app" target="_blank" rel="noopener noreferrer" className="font-medium text-indigo-600 underline hover:text-indigo-700">portfolio</a>
+                ). Every decision comes from using these tools in real
                 life, not from a growth dashboard.
               </p>
             </div>

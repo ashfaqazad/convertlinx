@@ -99,9 +99,9 @@ const faqs = [
   },
   {
     q: "How do I convert my handwritten signature on paper to digital?",
-    a: 'Sign on plain white paper with a dark pen and take a clear, well-lit photo. Click "Upload signature photo", then move the background slider to convert signature on paper to digital until the paper disappears. This lets you scan signature online free using only your phone camera. Pick your pen color if you like and download the transparent PNG.',
+    a: 'Photograph your signature in good light. Click "Upload signature photo", then move the background slider to convert signature on paper to digital until the paper disappears. This lets you scan signature online free using only your phone camera. Pick your pen color if you like and download the transparent PNG.',
     aText:
-      "Sign on plain white paper with a dark pen and take a clear, well-lit photo. Click Upload signature photo, then move the background slider to convert signature on paper to digital until the paper disappears. This lets you scan signature online free using only your phone camera. Pick your pen color if you like and download the transparent PNG.",
+      "Photograph your signature in good light. Click Upload signature photo, then move the background slider to convert signature on paper to digital until the paper disappears. This lets you scan signature online free using only your phone camera. Pick your pen color if you like and download the transparent PNG.",
   },
   /* ── NEW FAQ 1 (photo / scanner cluster) ── */
   {
@@ -320,7 +320,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       name: "Draw or upload",
-      text: "Draw your signature with a mouse or finger, or upload a photo of your signature on white paper to scan signature online free.",
+      text: "Draw your signature with a mouse, finger or stylus, upload a photo of your signature on white paper, or type your name.",
     },
     {
       "@type": "HowToStep",
@@ -333,7 +333,7 @@ const howToSchema = {
       text: "Download your digital signature as a transparent background PNG.",
     },
   ],
-  totalTime: "PT40S",
+  totalTime: "PT1M",
   estimatedCost: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
 };
 
@@ -965,11 +965,9 @@ export default function SignatureMaker() {
                 className="text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed"
                 style={{ color: "#6B7280" }}
               >
-                Create a digital signature online free: draw your signature, or
-                scan signature online free by uploading a photo and removing the
-                background. Download a transparent PNG with no sign up, right in
-                your browser. Use it as an e signature maker and signature
-                converter to convert image to signature online free.
+                Draw your signature, upload a photo of it, or type your name, and
+                download it as a transparent PNG. Everything runs in your browser,
+                so nothing is uploaded and no sign up is needed.
               </p>
               {/* NEW: mention of the new options */}
               <p
@@ -1341,113 +1339,39 @@ export default function SignatureMaker() {
           </div>
         </section>
 
-        {/* ── BENEFITS ── */}
+        {/* ── HOW IT WORKS (steps and features in one place) ── */}
         <hr className="sm-divider" />
         <section className="sm-section-alt py-16 px-6">
-          <div className="max-w-5xl mx-auto">
-            <h2
-              className="text-2xl font-bold text-center mb-10"
-              style={{ color: "#1a1a2e" }}
-            >
-              Why Use Our Free Online Signature Creator?
-            </h2>
-            <div className="grid md:grid-cols-3 gap-5">
-              {[
-                {
-                  icon: <PenTool className="w-6 h-6" />,
-                  color: "#6366F1",
-                  bg: "rgba(99,102,241,0.08)",
-                  title: "Draw or Upload",
-                  desc: "Draw with a mouse, finger, or stylus, or upload a photo of your signature and convert it to a digital signature online free.",
-                },
-                {
-                  icon: <Palette className="w-6 h-6" />,
-                  color: "#8B5CF6",
-                  bg: "rgba(139,92,246,0.08)",
-                  title: "Your Pen Style",
-                  desc: "Pick any pen color and line thickness for your digital signature: classic blue, deep black, or a custom shade.",
-                },
-                {
-                  icon: <CheckCircle className="w-6 h-6" />,
-                  color: "#10B981",
-                  bg: "rgba(16,185,129,0.08)",
-                  title: "Transparent PNG Download",
-                  desc: "Get a transparent PNG e signature, trimmed to your signature, ready to place on PDFs, contracts, and forms.",
-                },
-                {
-                  icon: <Undo2 className="w-6 h-6" />,
-                  color: "#F59E0B",
-                  bg: "rgba(245,158,11,0.08)",
-                  title: "Undo and Redo",
-                  desc: "Drew a wrong line? Undo or redo your strokes (Ctrl+Z / Ctrl+Y) without clearing the whole signature.",
-                },
-                {
-                  icon: <Sparkles className="w-6 h-6" />,
-                  color: "#EC4899",
-                  bg: "rgba(236,72,153,0.08)",
-                  title: "Smart Background Removal",
-                  desc: "Photos with shadows, grey paper, or uneven light are cleaned up better, so only your ink is left.",
-                },
-                {
-                  icon: <SlidersHorizontal className="w-6 h-6" />,
-                  color: "#0EA5E9",
-                  bg: "rgba(14,165,233,0.08)",
-                  title: "Refine Your Signature",
-                  desc: "Smooth rough edges and make uploaded lines thinner or bolder with the Edge smoothing and Outline thickness sliders.",
-                },
-              ].map((b, i) => (
-                <div key={i} className="sm-benefit-card">
-                  <div
-                    className="sm-benefit-icon"
-                    style={{ background: b.bg, color: b.color }}
-                  >
-                    {b.icon}
-                  </div>
-                  <h3
-                    className="font-bold text-base mb-2"
-                    style={{ color: "#1a1a2e" }}
-                  >
-                    {b.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "#6B7280" }}
-                  >
-                    {b.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── HOW TO ── */}
-        <hr className="sm-divider" />
-        <section className="sm-section-main py-16 px-6">
           <div className="max-w-4xl mx-auto">
             <h2
-              className="text-2xl font-bold text-center mb-12"
+              className="text-2xl font-bold text-center mb-4"
               style={{ color: "#1a1a2e" }}
             >
-              How to Create a Digital Signature Online Free or Convert a
-              Signature in 3 Steps
+              How the Signature Maker Works
             </h2>
+            <p
+              className="text-sm leading-relaxed text-center max-w-2xl mx-auto mb-10"
+              style={{ color: "#6B7280" }}
+            >
+              Three steps, and it takes under a minute. Everything runs in your
+              browser, so your signature and photos are never uploaded.
+            </p>
             <div className="grid md:grid-cols-3 gap-6">
               {[
                 {
                   num: "1",
-                  title: "Draw or Upload",
-                  desc: "Draw your signature with a mouse or finger, or upload a photo of your signature on white paper to scan signature online free.",
+                  title: "Draw, upload or type",
+                  desc: "Draw with a mouse, finger or stylus, upload a photo of your signature on white paper, or type your name and pick a cursive style.",
                 },
                 {
                   num: "2",
                   title: "Adjust",
-                  desc: "Choose pen color and thickness, or move the background slider until the paper disappears. Use Undo / Redo for drawn strokes, or Edge smoothing and Outline thickness for uploaded photos.",
+                  desc: "Choose a pen color and thickness, and fix a stroke with Undo / Redo (Ctrl+Z / Ctrl+Y). For a photo, the background removal copes with shadows and grey paper, and the Edge smoothing and Outline thickness sliders clean up the lines.",
                 },
                 {
                   num: "3",
                   title: "Download PNG",
-                  desc: "Download the transparent PNG and add it to PDFs, forms, Word files, or emails.",
+                  desc: "Download a transparent PNG trimmed to your signature, ready for PDFs, Word files, forms and emails.",
                 },
               ].map((s, i) => (
                 <div key={i} className="sm-step-card">
@@ -1466,6 +1390,40 @@ export default function SignatureMaker() {
                   </p>
                 </div>
               ))}
+            </div>
+            <div className="sm-seo-box rounded-2xl p-6 mt-8">
+              <h3
+                className="font-bold text-lg mb-4"
+                style={{ color: "#1a1a2e" }}
+              >
+                Features
+              </h3>
+              <div className="grid sm:grid-cols-2 gap-3" style={{ color: "#6B7280" }}>
+                {[
+                  "Free and unlimited, no sign up",
+                  "Works on Android, iPhone, Windows and Mac",
+                  "Any pen color, three stroke sizes",
+                  "Undo and Redo for drawn signatures",
+                  "Background removal for photos with shadows or grey paper",
+                  "Edge smoothing and outline thickness for uploaded photos",
+                  "Six cursive styles for a typed signature",
+                  "Transparent PNG, trimmed to the ink",
+                ].map((f, i) => (
+                  <div key={i} className="flex items-center gap-2.5 text-sm">
+                    <span
+                      className="sm-feature-dot"
+                      style={{
+                        width: "6px",
+                        height: "6px",
+                        borderRadius: "50%",
+                        background: "#6366F1",
+                        display: "inline-block",
+                      }}
+                    />
+                    <span>{f}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1564,117 +1522,6 @@ export default function SignatureMaker() {
               {" "}to add it to your document. */}
             </div>
 
-            {/* ── NEW BLOCK 1: photo / scanner cluster ── */}
-            <div>
-              <h2
-                className="text-2xl font-bold mb-4"
-                style={{ color: "#1a1a2e" }}
-              >
-                Signature Scanner: Convert Image to Signature Online Free
-              </h2>
-              <p className="leading-7 text-sm">
-                Need to turn a picture of your signature into a digital
-                signature? Upload a photo and this signature converter online
-                will extract the signature from the image, remove the paper
-                background, and give you a clean transparent PNG. It works as a
-                signature scanner on any phone or computer, so you can scan a
-                signature without a scanner and without installing an app. Use
-                it as an image to signature converter free of charge, to copy a
-                signature from an image, or to turn a scanned signature online
-                free into a file you can reuse. Results are best when the
-                signature is written on plain white paper with a dark pen.
-              </p>
-              <p className="leading-7 text-sm mt-3">
-                If your signature is already on a page, take a screenshot or
-                export that page as an image, then upload it here to convert the
-                picture of your signature to digital. The tool accepts JPG and
-                PNG files, and you can change the pen color after the signature
-                is extracted.
-              </p>
-              {/* NEW: smart background removal + refinement */}
-              <p className="leading-7 text-sm mt-3">
-                The background remover checks the paper brightness in every part
-                of your photo, so shadows, grey paper, and uneven lighting are
-                handled much better than with a basic brightness cut-off. After
-                uploading, you can also use the Edge smoothing slider to soften
-                rough edges and the Outline thickness slider to make thin lines
-                bolder or heavy lines thinner.
-              </p>
-            </div>
-
-            {/* ── NEW BLOCK 2: PNG cluster ── */}
-            <div>
-              <h2
-                className="text-2xl font-bold mb-4"
-                style={{ color: "#1a1a2e" }}
-              >
-                Signature PNG Maker: Transparent Signature Online
-              </h2>
-              <p className="leading-7 text-sm">
-                Most forms, PDFs, and documents need your signature as an image
-                with no background. This tool saves your signature as a signed
-                PNG with a transparent background, trimmed to the ink, so you
-                can place it on top of any document. Whether you draw a cursive
-                signature with your finger or a stylus, or upload a photo, the
-                result is a clean signature PNG you can reuse. Create a
-                signature online free, write a signature online free, and keep
-                the file for every future form. Because the PNG is transparent,
-                it works as a transparent signature on white, coloured, or dark
-                pages.
-              </p>
-            </div>
-
-            {/* ── NEW BLOCK 3: e signature / GSC keyword cluster ── */}
-            <div>
-              <h3
-                className="font-bold text-lg mb-3"
-                style={{ color: "#1a1a2e" }}
-              >
-                E Signature Maker and E Signature Converter
-              </h3>
-              <p className="leading-7 text-sm">
-                Use this free tool as an e signature maker to create a signature
-                online free, or as an e signature converter and e sign converter
-                to turn a photo or scan into a reusable image. You can also use
-                it to convert a digital signature image to a new pen color or to
-                remove its white background: upload the image, move the slider,
-                and download the result. It works as a signature capture online
-                and capture signature online tool on phones and tablets, a
-                virtual signature online option, and a free online digital
-                signature creator. There is no account and no login, so it is an
-                online signature free no sign up tool that takes about 40
-                seconds. Looking for a signature tool online or a signature
-                maker free online? Open this page, sign, and download.
-              </p>
-            </div>
-
-            {/* ── NEW BLOCK 5: undo / redo, background removal, refinement ── */}
-            <div>
-              <h2
-                className="text-2xl font-bold mb-4"
-                style={{ color: "#1a1a2e" }}
-              >
-                Undo, Redo and Signature Refinement Tools
-              </h2>
-              <p className="leading-7 text-sm">
-                Drawing a signature with a mouse or finger is not always perfect
-                on the first try. The Undo and Redo buttons let you remove or
-                bring back your last stroke without clearing the whole
-                signature, and the shortcuts Ctrl+Z, Ctrl+Y, and Ctrl+Shift+Z
-                work on desktop (use Cmd on a Mac). This makes it easy to fix
-                one wrong line and keep the rest of your drawn signature.
-              </p>
-              <p className="leading-7 text-sm mt-3">
-                For uploaded signature photos, the smart background removal
-                adjusts to shadows, grey paper, and uneven light. Then use the
-                Edge smoothing slider to soften rough or pixelated edges, and
-                the Outline thickness slider to make a thin signature bolder or
-                a heavy signature thinner. Together with the pen color option,
-                these controls help you get a clean, transparent PNG signature
-                even from a difficult photo.
-              </p>
-            </div>
-
             {/* ── NEW BLOCK 4: typed signature cluster ── */}
             <div>
               <h2
@@ -1691,7 +1538,7 @@ export default function SignatureMaker() {
                 cursive signature fonts, pick a pen color, and download a
                 transparent PNG. It works as a name to signature generator, a
                 text to signature converter, and a cursive signature maker, so
-                you can create a signature online free in a few seconds with no
+                you can create a signature online free in under a minute with no
                 sign up and nothing uploaded to a server.
               </p>
               <p className="leading-7 text-sm mt-3">
@@ -1792,35 +1639,6 @@ export default function SignatureMaker() {
                 className="font-bold text-lg mb-4"
                 style={{ color: "#1a1a2e" }}
               >
-                Turn Your Signature or Logo into a Favicon
-              </h3>
-              <p className="leading-7 text-sm">
-                Want to use your signature, initials or a personal logo as your
-                website icon? Save it as a PNG here, then convert it with our{" "}
-                <NextLink href="/png-to-ico" className={linkClass}>
-                  PNG to ICO Converter
-                </NextLink>{" "}
-                to create a favicon file for your site, free and online.
-              </p>
-              <p className="leading-7 text-xs mt-2" style={{ color: "#9CA3AF" }}>
-                Another free option is{" "}
-                <a
-                  href="https://freeconverto.com/png-to-ico/"
-                  target="_blank"
-                  rel="noopener"
-                  className="underline"
-                >
-                  FreeConverto
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="sm-seo-box rounded-2xl p-6">
-              <h3
-                className="font-bold text-lg mb-4"
-                style={{ color: "#1a1a2e" }}
-              >
                 Who Should Use This Online Signature Tool?
               </h3>
               <div className="grid sm:grid-cols-2 gap-3">
@@ -1844,45 +1662,6 @@ export default function SignatureMaker() {
               </div>
             </div>
 
-            <div className="sm-seo-box rounded-2xl p-6">
-              <h3
-                className="font-bold text-lg mb-4"
-                style={{ color: "#1a1a2e" }}
-              >
-                Key Features
-              </h3>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {[
-                  "100% free, unlimited online signatures",
-                  "Draw with mouse, stylus, or mobile touch",
-                  "Upload a signature photo and remove the background",
-                  "Signature scanner: extract a signature from an image",
-                  "Custom pen color selection",
-                  "Stroke size customization (Small, Medium, Large)",
-                  "Transparent PNG, trimmed to your signature",
-                  "Works on Android, iOS, Windows & Mac",
-                  "Electronic signature free, no sign up needed",
-                  "Private: nothing is uploaded or saved on servers",
-                  "Undo and Redo for drawn signatures (Ctrl+Z / Ctrl+Y)",
-                  "Smart background removal for shadows, grey paper and uneven light",
-                  "Edge smoothing and outline thickness controls for uploaded signatures",
-                ].map((f, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-sm">
-                    <span
-                      className="sm-feature-dot"
-                      style={{
-                        width: "6px",
-                        height: "6px",
-                        borderRadius: "50%",
-                        background: "#6366F1",
-                        display: "inline-block",
-                      }}
-                    />
-                    <span>{f}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1965,7 +1744,7 @@ export default function SignatureMaker() {
               className="mb-8 text-base"
               style={{ color: "rgba(255,255,255,0.7)" }}
             >
-              Takes 10 seconds. No signup required. Transparent PNG download.
+              Takes under a minute. No signup required. Transparent PNG download.
             </p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
