@@ -897,7 +897,7 @@ export default function HomeContent() {
 
   const stats = [
     { value: tools.length, label: "Free Tools" },
-    { value: "0", label: "Ads" },
+    { value: "0", label: "Signups Needed" },
     { value: "100%", label: "Browser-based" },
     { value: "∞", label: "Free Forever" },
   ];
@@ -994,7 +994,7 @@ export default function HomeContent() {
             <div className="home-hero-text">
               <div className="home-hero-badge">
                 <span className="home-hero-badge-dot" />
-                {tools.length} Free Tools · No Signup · No Ads
+                {tools.length} Free Tools · 100% Free · No Signup
               </div>
 
               {/* <h1 className="home-hero-title">

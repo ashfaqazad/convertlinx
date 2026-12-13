@@ -456,7 +456,7 @@ export default function PasswordGenerator() {
               Ready to generate your password?
             </h2>
             <p className="mb-8 text-base" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Takes less than 5 seconds. No signup. No ads.
+              Takes less than 5 seconds. No signup required.
             </p>
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="cta-main-btn text-white text-base px-10 py-4 rounded-xl inline-flex items-center gap-2">

@@ -32,6 +32,9 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL("https://convertlinx.com"),
 
+  // Google AdSense site verification
+  other: { "google-adsense-account": "ca-pub-4413863635768994" },
+
   title: {
     default: "ConvertLinx - Free Online Converter & Utility Tools",
     template: "%s | ConvertLinx",
@@ -231,6 +234,16 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-03HBVKEYBK');
           `}
         </Script>
+
+        {/* ================= Google AdSense (Auto ads from the dashboard) =================
+            Loaded after the GA config above, so the Consent Mode default for visitors
+            in Europe is already set when AdSense starts. */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4413863635768994"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
 
         {/* ================= Schema (JSON-LD) ================= */}
         <JsonLd data={orgSchema} />

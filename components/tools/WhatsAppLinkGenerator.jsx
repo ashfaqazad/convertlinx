@@ -456,7 +456,7 @@ export default function WhatsAppLinkGenerator() {
               Ready to create your WhatsApp link?
             </h2>
             <p className="mb-8 text-base" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Takes 5 seconds. No signup. No ads.
+              Takes 5 seconds. No signup required.
             </p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

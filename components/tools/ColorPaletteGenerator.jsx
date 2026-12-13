@@ -963,7 +963,7 @@ export default function ColorPaletteGenerator() {
               Ready to get your palette?
             </h2>
             <p className="mb-8 text-base" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Takes a few seconds. No signup. No ads.
+              Takes a few seconds. No signup required.
             </p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

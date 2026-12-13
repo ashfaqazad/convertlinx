@@ -792,7 +792,7 @@ export default function ImageResizer() {
               Ready to resize your images?
             </h2>
             <p className="mb-8 text-base" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              Single or batch — takes seconds. No signup. No ads.
+              Single or batch — takes seconds. No signup required.
             </p>
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="ir-cta-btn text-white text-base px-10 py-4 rounded-xl inline-flex items-center gap-2">

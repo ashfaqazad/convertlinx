@@ -70,7 +70,7 @@ export default function ConsentBanner() {
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center">
         <p className="flex-1 text-sm leading-6 text-slate-700">
-          We use cookies for analytics and, in future, to show ads. You can accept or reject them.
+          We use cookies for analytics and to show ads. You can accept or reject them.
           Rejecting does not stop the tools from working. Read our{" "}
           <Link href="/privacy-policy" className="font-semibold text-blue-700 underline">
             Privacy Policy

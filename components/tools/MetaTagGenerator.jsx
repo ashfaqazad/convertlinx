@@ -741,7 +741,7 @@ export default function MetaTagGenerator() {
               Ready to generate your meta tags?
             </h2>
             <p className="mb-8 text-base" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Takes 2 minutes. No signup. No ads.
+              Takes 2 minutes. No signup required.
             </p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
