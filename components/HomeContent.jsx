@@ -49,6 +49,8 @@ import {
 import { findTool } from "@/lib/navTools";
 import { readRecent, RECENT_KEY } from "@/components/SiteChrome";
 import DropBox from "@/components/DropBox";
+import HomeShortcuts from "@/components/HomeShortcuts";
+import { readFavorites, toggleFavorite, slugOf } from "@/lib/favorites";
 import "@/styles/HomeContent.css";
 
 const JsonLd = ({ data }) => (
@@ -381,6 +383,7 @@ export default function HomeContent() {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [recent, setRecent] = useState([]);
+  const [favorites, setFavorites] = useState([]);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestIdx, setSuggestIdx] = useState(-1);
   const searchRef = useRef(null);
@@ -388,7 +391,10 @@ export default function HomeContent() {
 
   useEffect(() => {
     setRecent(readRecent());
+    setFavorites(readFavorites());
   }, []);
+
+  const onToggleFavorite = (slug) => setFavorites((list) => toggleFavorite(list, slug));
 
   useEffect(() => {
     const close = (e) => {
@@ -974,8 +980,6 @@ export default function HomeContent() {
     }
   };
 
-  const recentTools = recent.map(findTool).filter(Boolean);
-
   return (
     <>
       <JsonLd data={faqSchema} />
@@ -1194,34 +1198,11 @@ export default function HomeContent() {
 
         {/* ── DROP A FILE ── */}
         <DropBox />
+        <HomeShortcuts favorites={favorites} recent={recent} onClearRecent={clearRecent} />
 
         {/* ── TOOLS GRID ── */}
         <section id="tools" className="home-section-alt home-tools-section">
           <div className="home-container">
-            {recentTools.length > 0 && (
-              <div className="home-recent">
-                <span className="home-recent-label">
-                  <Clock className="w-4 h-4" aria-hidden="true" /> Recently used
-                </span>
-                <div className="home-recent-list">
-                  {recentTools.map((t) => {
-                    const Icon = t.icon;
-                    return (
-                      <Link key={t.href} href={t.href} className="home-recent-item">
-                        <span style={{ color: t.color }}>
-                          <Icon size={15} />
-                        </span>
-                        {t.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-                <button type="button" className="home-recent-clear" onClick={clearRecent} aria-label="Clear recently used tools">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
             <div className="home-section-head">
               <h2 className="home-tools-title">All Tools</h2>
               <p className="home-section-sub">Pick one — done in seconds</p>
@@ -1246,13 +1227,16 @@ export default function HomeContent() {
             <div className={`home-tools-grid${collapsed ? " is-collapsed" : ""}`}>
               {visibleTools.map((tool, idx) => {
                 const isPopular = showPopular && popularLinks.includes(tool.link);
+                const slug = slugOf(tool.link);
+                const isFav = favorites.includes(slug);
                 return (
-                  <Link
+                  <div
                     key={tool.link}
+                    className={`home-tool-cell${idx >= INITIAL_TOOLS ? " is-extra" : ""}`}
+                  >
+                  <Link
                     href={tool.link}
-                    className={`home-tool-card${isPopular ? " is-popular" : ""}${
-                      idx >= INITIAL_TOOLS ? " is-extra" : ""
-                    }`}
+                    className={`home-tool-card${isPopular ? " is-popular" : ""}`}
                     style={{ "--accent": tool.accent }}
                   >
                     <div className="home-tool-top">
@@ -1291,6 +1275,17 @@ export default function HomeContent() {
                       Open Tool <span>→</span>
                     </div>
                   </Link>
+                  <button
+                    type="button"
+                    className={`home-fav-btn${isFav ? " is-on" : ""}`}
+                    aria-pressed={isFav}
+                    aria-label={isFav ? `Remove ${tool.title} from favorites` : `Add ${tool.title} to favorites`}
+                    title={isFav ? "Remove from favorites" : "Add to favorites"}
+                    onClick={() => onToggleFavorite(slug)}
+                  >
+                    <Star size={18} aria-hidden="true" fill={isFav ? "currentColor" : "none"} />
+                  </button>
+                  </div>
                 );
               })}
 

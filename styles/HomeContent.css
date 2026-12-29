@@ -1349,3 +1349,48 @@ html.dark .home-page .home-hero-title { color: #f8fafc; }
 html.dark .home-rates { border-top-color: #1f2937; }
 html.dark .home-rates-link { background: rgba(3,105,161,0.15); border-color: rgba(56,189,248,0.35); color: #7dd3fc; }
 html.dark .home-rates-all { background: transparent; border-color: #374151; color: var(--ink); }
+
+/* ── Favorites star on tool cards ──
+   The card link and the star are siblings inside .home-tool-cell (a button cannot sit inside a link). */
+.home-tool-cell { position: relative; display: flex; min-width: 0; }
+.home-tool-cell > .home-tool-card { flex: 1 1 auto; min-width: 0; }
+.home-fav-btn {
+  position: absolute;
+  right: 40px; /* left of the card's "→" arrow, on the "Open Tool" row */
+  bottom: 12px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, color 0.2s ease, background 0.2s ease;
+}
+.home-fav-btn:hover { color: #D97706; background: #FEF3C7; }
+.home-fav-btn.is-on { color: #F59E0B; }
+/* move with the card's hover lift */
+.home-tool-card:hover + .home-fav-btn { transform: translateY(-5px); }
+html.dark .home-fav-btn { color: #64748b; }
+html.dark .home-fav-btn:hover { color: #FBBF24; background: rgba(251,191,36,0.12); }
+html.dark .home-fav-btn.is-on { color: #FBBF24; }
+@media (prefers-reduced-motion: reduce) {
+  .home-fav-btn { transition: none; }
+  .home-tool-card:hover + .home-fav-btn { transform: none; }
+}
+
+/* ── Your favorites / Recently used (under the drop box) ── */
+.home-shortcuts { padding: 0 24px 32px; margin-top: -16px; }
+.home-shortcuts .home-container { max-width: 760px; display: flex; flex-direction: column; gap: 10px; }
+.home-shortcuts .home-recent { margin: 0; }
+.home-shortcuts .home-recent-clear { font: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px 10px; }
+@media (max-width: 640px) {
+  .home-shortcuts { padding: 0 16px 28px; }
+  .home-shortcuts .home-recent { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .home-shortcuts .home-recent-list { order: 3; flex: 1 1 100%; }
+  .home-shortcuts .home-recent-clear { margin-left: auto; }
+}

@@ -20,7 +20,7 @@ const searchable = [
 import "@/styles/SiteChrome.css";
 
 export const RECENT_KEY = "clx-recent-tools";
-const RECENT_MAX = 6;
+const RECENT_MAX = 8;
 
 export const openSearch = () => window.dispatchEvent(new Event("clx:open-search"));
 
