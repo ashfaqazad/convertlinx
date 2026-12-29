@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { Upload, Crop, RefreshCw, ChevronDown, Download } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/ImageCropper.css';
@@ -83,6 +84,9 @@ export default function ImageCropper() {
   };
 
   /* ────────── load image ────────── */
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('image-cropper', ({ files }) => loadImage(files[0]));
+
   const loadImage = (file) => {
     if (!file || !file.type.startsWith('image/')) return;
     const url = URL.createObjectURL(file);

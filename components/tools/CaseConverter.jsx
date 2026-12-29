@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { Type, Shuffle, Copy, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/CaseConverter.css';
@@ -24,6 +25,8 @@ const linkStyle = { color: '#EA580C' };
 
 export default function CaseConverter() {
   const [text, setText]     = useState('');
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('case-converter', ({ text }) => text && setText(text));
   const [active, setActive] = useState('title');
 
   const activeCase = CASES.find(c => c.id === active);

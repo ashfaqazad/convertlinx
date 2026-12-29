@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo, Fragment } from "react";
+import { useHandoff } from '@/lib/fileHandoff';
 import {
   Music,
   FileAudio,
@@ -325,6 +326,9 @@ export default function AudioConverter({ initialFormat = "mp3" }) {
 
     return loadPromiseRef.current;
   };
+
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('audio-converter', ({ files }) => addFiles(files));
 
   const addFiles = (fileList) => {
     const incoming = Array.from(fileList || []);

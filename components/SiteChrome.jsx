@@ -10,6 +10,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, Home, LayoutGrid, ArrowUp, CornerDownLeft } from "lucide-react";
 import { siteTools, findTool, pdfTools } from "@/lib/navTools";
+import { dropStaleHandoff } from "@/lib/fileHandoff";
 
 /* palette also lists the PDF tools on the sister site (open in a new tab) */
 const searchable = [
@@ -234,6 +235,11 @@ function MobileBottomNav() {
 
 export default function SiteChrome({ trueColorPaths = [] }) {
   const pathname = usePathname();
+
+  /* a file handed over from the homepage drop box only waits for its own tool */
+  useEffect(() => {
+    if (pathname) dropStaleHandoff(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     if (!pathname) return;

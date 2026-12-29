@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useHandoff } from '@/lib/fileHandoff';
 import {
   Type,
   FileText,
@@ -15,6 +16,8 @@ import Link from "next/link";
 
 export default function WordCounter() {
   const [text, setText] = useState("");
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('word-counter', ({ text }) => text && setText(text));
 
   // ── STATS ──
   const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;

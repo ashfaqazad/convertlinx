@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { Code2, Braces, FileJson, Minimize2, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/JsonFormatter.css';
@@ -28,6 +29,8 @@ const linkStyle = { color: '#059669' };
 
 export default function JsonFormatter() {
   const [input,     setInput]     = useState('');
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('json-formatter', ({ text }) => text && setInput(text));
   const [indent,    setIndent]    = useState(2);
   const [formatted, setFormatted] = useState('');
   const [error,     setError]     = useState(null);

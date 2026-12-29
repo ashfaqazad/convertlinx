@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { useHandoff, fakeFileEvent } from '@/lib/fileHandoff';
 import { Upload, Download, Shield, Layers, Type, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/AddWatermark.css';
@@ -113,6 +114,9 @@ export default function AddWatermark() {
   }, [drawWatermark, image]);
 
   // ── Load main image ──
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('add-watermark', ({ files }) => handleImageUpload(fakeFileEvent(files)));
+
   const handleImageUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useHandoff, fakeFileEvent } from '@/lib/fileHandoff';
 import { Upload, Download, Image as ImageIcon, Zap, Shield, CheckCircle, ChevronDown, RefreshCw, AlertCircle } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/ImageConverter.css';
@@ -117,6 +118,9 @@ export default function ImageConverter() {
   };
 
   // ── 1) Upload: decode each file ONCE and cache the pixels ──
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('image-converter', ({ files }) => handleFiles(fakeFileEvent(files)));
+
   const handleFiles = async (e) => {
     const selected = Array.from(e.target.files || []);
     e.target.value = ''; // allow re-selecting the same file later

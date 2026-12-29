@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { Upload, Download, Maximize2, Lock, Unlock, RefreshCw, ChevronDown, ImageIcon, X, CheckCircle } from 'lucide-react';
 import Script from 'next/script';
 import Link from 'next/link';
@@ -85,6 +86,9 @@ export default function ImageResizer() {
   const getExt = (mime) => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[mime] || 'jpg');
 
   /* ── load files ── */
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('image-resizer', ({ files }) => loadFiles(files));
+
   const loadFiles = (fileList) => {
     const arr = Array.from(fileList).filter(f => f.type.startsWith('image/')).slice(0, MAX_FILES);
     if (!arr.length) return;

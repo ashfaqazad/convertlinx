@@ -6,6 +6,7 @@ import { Upload, Download, Zap, Shield, Image as ImageIcon, ChevronDown } from '
 import Script from 'next/script';
 import '@/styles/ImageCompressor.css';
 import Link from 'next/link';
+import { useHandoff, fakeFileEvent } from '@/lib/fileHandoff';
 
 export default function ImageCompressor() {
   const [originals, setOriginals] = useState([]);
@@ -66,6 +67,9 @@ export default function ImageCompressor() {
     }
     setLoading(false);
   };
+
+  // file handed over from the homepage drop box: same handler as the upload button
+  useHandoff('image-compressor', ({ files }) => handleFile(fakeFileEvent(files)));
 
   const downloadAll = () => {
     compresseds.forEach((c) => {

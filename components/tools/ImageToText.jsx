@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import Tesseract from 'tesseract.js';
 import { Upload, Copy, FileText, Zap, Shield, CheckCircle, ChevronDown, Download, Camera, AlertCircle } from 'lucide-react';
 import Script from 'next/script';
@@ -132,6 +133,9 @@ export default function ImageToText({ seo }) {
     setNoText(false);
     setError('');
   };
+
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('image-to-text', ({ files }) => doOCR(files));
 
   const doOCR = async (fileList, langOverride) => {
     if (loading) return;

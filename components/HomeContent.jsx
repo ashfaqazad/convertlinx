@@ -48,6 +48,7 @@ import {
 } from "lucide-react";
 import { findTool } from "@/lib/navTools";
 import { readRecent, RECENT_KEY } from "@/components/SiteChrome";
+import DropBox from "@/components/DropBox";
 import "@/styles/HomeContent.css";
 
 const JsonLd = ({ data }) => (
@@ -1190,6 +1191,9 @@ export default function HomeContent() {
             </div>
           </div>
         </section>
+
+        {/* ── DROP A FILE ── */}
+        <DropBox />
 
         {/* ── TOOLS GRID ── */}
         <section id="tools" className="home-section-alt home-tools-section">

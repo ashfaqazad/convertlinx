@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useHandoff, fakeFileEvent } from '@/lib/fileHandoff';
 import {
   Upload,
   Download,
@@ -118,6 +119,9 @@ export default function BackgroundRemover() {
     );
 
   // ── main handler ──
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('background-remover', ({ files }) => handleFiles(fakeFileEvent(files)));
+
   const handleFiles = async (e) => {
     const selected = Array.from(e.target.files || []).slice(0, MAX_FILES);
     e.target.value = "";

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { RotateCw, RotateCcw, FlipHorizontal, FlipVertical, Download, Upload, Trash2, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import NextImage from 'next/image';
@@ -21,6 +22,9 @@ export default function RotateFlipImage() {
   const canvasRef = useRef(null);
 
   // ── LOAD IMAGE ──
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('rotate-flip-image', ({ files }) => loadFile(files[0]));
+
   const loadFile = (file) => {
     if (!file || !file.type.startsWith('image/')) return;
     setFileName(file.name);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, Fragment } from "react";
+import { useHandoff } from '@/lib/fileHandoff';
 import {
   Film,
   Upload,
@@ -280,6 +281,9 @@ export default function VideoCompressor() {
 
     return loadPromiseRef.current;
   };
+
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('video-compressor', ({ files }) => addFile(files));
 
   const addFile = (fileList) => {
     const f = Array.from(fileList || [])[0];

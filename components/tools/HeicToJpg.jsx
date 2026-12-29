@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useHandoff, fakeFileEvent } from '@/lib/fileHandoff';
 import { Upload, Download, Smartphone, Image as ImageIcon, CheckCircle, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/HeicToJpg.css';
@@ -12,6 +13,9 @@ const linkStyle = { color: '#C026D3' };
 export default function HeicToJpg() {
   const [converted, setConverted] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('heic-to-jpg', ({ files }) => convert(fakeFileEvent(files)));
 
   const convert = async (e) => {
     const files = e.target.files;

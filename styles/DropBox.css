@@ -1,0 +1,210 @@
+/* Homepage drop box. Uses the homepage variables (--ink, --muted) from HomeContent.css. */
+
+.home-drop { padding: 8px 24px 40px; }
+
+.home-drop-zone {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 196px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 2px dashed rgba(99,102,241,0.28);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(99,102,241,0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.home-drop-zone.is-dragging {
+  border-color: #6366F1;
+  background: #EEF2FF;
+  box-shadow: 0 10px 30px rgba(99,102,241,0.18);
+}
+.home-drop-zone.has-item { border-style: solid; border-color: rgba(99,102,241,0.18); }
+
+.home-drop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.home-drop-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4F46E5;
+  background: rgba(99,102,241,0.1);
+}
+.home-drop-title { margin: 0; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+.home-drop-mobile { display: none; }
+.home-drop-hint { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+.home-drop-private {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+/* the real file input stays out of sight; the "Choose a file" button opens it */
+.home-drop-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── after a file is chosen ── */
+.home-drop-result { display: flex; flex-direction: column; gap: 12px; }
+.home-drop-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 14px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #eef0f4;
+  min-width: 0;
+}
+.home-drop-file-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.home-drop-file-meta { font-size: 0.8rem; color: var(--muted); white-space: nowrap; margin-left: auto; }
+.home-drop-clear {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+}
+.home-drop-clear:hover { background: #eef0f4; color: var(--ink); }
+
+.home-drop-pick { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.home-drop-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+.home-drop-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.home-drop-tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home-drop-tool:hover {
+  border-color: #A5B4FC;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(99,102,241,0.12);
+}
+.home-drop-tool-icon {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-drop-tool-text { display: flex; flex-direction: column; min-width: 0; }
+.home-drop-tool-name { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+.home-drop-tool-note { font-size: 0.72rem; color: var(--muted); }
+.home-drop-ext { margin-left: auto; flex: 0 0 auto; color: #94a3b8; }
+
+.home-drop-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #4F46E5;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.home-drop-unknown {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+.home-drop-unknown p { margin: 0; font-size: 0.88rem; }
+.home-drop-browse { color: #4F46E5; font-weight: 700; text-decoration: underline; }
+.home-drop-pdf { display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 780px) {
+  .home-drop-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* touch screens / phones: no drag and drop, so the button leads */
+@media (max-width: 640px), (hover: none) {
+  .home-drop-desktop { display: none; }
+  .home-drop-mobile { display: inline; }
+}
+@media (max-width: 640px) {
+  .home-drop { padding: 4px 16px 32px; }
+  .home-drop-zone { padding: 20px 16px; min-height: 180px; }
+  .home-drop-choose { width: 100%; max-width: 320px; padding-top: 14px; padding-bottom: 14px; }
+  .home-drop-file { flex-wrap: wrap; }
+  .home-drop-file-name { flex: 1 1 60%; }
+  .home-drop-file-meta { order: 3; flex: 1 1 100%; margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .home-drop-tools { grid-template-columns: 1fr; }
+}
+
+/* ── dark mode ── */
+html.dark .home-drop-zone { background: #111827; border-color: rgba(129,140,248,0.35); box-shadow: none; }
+html.dark .home-drop-zone.is-dragging { background: #1e1b4b; border-color: #818CF8; }
+html.dark .home-drop-zone.has-item { border-color: #1f2937; }
+html.dark .home-drop-icon { color: #A5B4FC; background: rgba(129,140,248,0.15); }
+html.dark .home-drop-private { color: #34d399; }
+html.dark .home-drop-file { background: #0f172a; border-color: #1f2937; }
+html.dark .home-drop-clear:hover { background: #1f2937; }
+html.dark .home-drop-tool { background: #0f172a; border-color: #1f2937; }
+html.dark .home-drop-tool:hover { border-color: #4F46E5; box-shadow: none; }
+html.dark .home-drop-more,
+html.dark .home-drop-browse { color: #A5B4FC; }
+html.dark .home-drop-unknown { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); color: #FCD34D; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-drop-zone, .home-drop-tool { transition: none; }
+  .home-drop-tool:hover { transform: none; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo, Fragment } from "react";
+import { useHandoff } from '@/lib/fileHandoff';
 import {
   Music,
   FileVideo,
@@ -308,6 +309,9 @@ export default function Mp4ToMp3({ initialBitrate = 192 }) {
 
     return loadPromiseRef.current;
   };
+
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('mp4-to-mp3', ({ files }) => addFiles(files));
 
   const addFiles = (fileList) => {
     const incoming = Array.from(fileList || []);

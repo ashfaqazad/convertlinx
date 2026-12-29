@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useHandoff } from '@/lib/fileHandoff';
 import { Lock, FileCode, RefreshCw, ChevronDown } from 'lucide-react';
 import Script from 'next/script';
 import '@/styles/Base64Tool.css';
@@ -13,6 +14,8 @@ export default function Base64Tool() {
   const [mode,    setMode]    = useState('encode'); // 'encode' | 'decode'
   const [tab,     setTab]     = useState('text');   // 'text' | 'file'
   const [input,   setInput]   = useState('');
+  // file or text handed over from the homepage drop box (same path as the upload button)
+  useHandoff('base64-tool', ({ text }) => text && setInput(text));
   const [output,  setOutput]  = useState('');
   const [isError, setIsError] = useState(false);
   const [fileName, setFileName] = useState('');
