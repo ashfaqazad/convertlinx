@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Upload, ShieldCheck, X, FileQuestion, ExternalLink, ChevronDown } from "lucide-react";
 import { kindOfFile, kindOfText, suggestionsFor, MAX_TEXT_BYTES } from "@/lib/dropTargets";
-import { giveToTool, clearHandoff } from "@/lib/fileHandoff";
+import { giveToTool, clearHandoff, scrollBelowHeader } from "@/lib/fileHandoff";
 import "@/styles/DropBox.css";
 
 const isTyping = (el) =>
@@ -24,7 +24,13 @@ export default function DropBox() {
   const [dragging, setDragging] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const inputRef = useRef(null);
+  const zoneRef = useRef(null);
   const dragDepth = useRef(0);
+
+  // after a paste or file pick, bring the box into view if it is off screen
+  useEffect(() => {
+    if (item) scrollBelowHeader(zoneRef.current, { onlyIfHidden: true });
+  }, [item]);
 
   const takeFiles = async (list) => {
     const all = Array.from(list || []).filter((f) => f && f.size >= 0);
@@ -147,6 +153,7 @@ export default function DropBox() {
     <section className="home-drop" aria-label="Open a file in a tool">
       <div className="home-container">
         <div
+          ref={zoneRef}
           className={`home-drop-zone${dragging ? " is-dragging" : ""}${item ? " has-item" : ""}`}
           onDragEnter={onDragEnter}
           onDragOver={onDragOver}
