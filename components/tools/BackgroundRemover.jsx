@@ -74,6 +74,44 @@ const downscale = (file, max = 1280) =>
     img.src = url;
   });
 
+// Network trouble while fetching the library or the AI model files (not a problem with the photo)
+const isNetworkError = (err) => {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+  const msg = `${err?.name || ""} ${err?.message || err || ""}`;
+  return /failed to fetch|fetch failed|networkerror|network error|load failed|connection|reset|timed? ?out|aborted|offline|err_|resource|dynamically imported module|importing a module script failed/i.test(msg);
+};
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Try once, then twice more on network errors, with a short pause in between
+const RETRY_DELAYS = [1500, 4000];
+async function withNetworkRetry(fn) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn(attempt);
+    } catch (err) {
+      if (!isNetworkError(err) || attempt >= RETRY_DELAYS.length) throw err;
+      await wait(RETRY_DELAYS[attempt]);
+    }
+  }
+}
+
+const MODEL_ERROR = "Couldn't download the AI model. Check your internet connection and try again.";
+
+// The library module, kept once it has loaded. Browsers remember a failed module import, so every
+// new attempt after a failure uses a fresh URL (?r=…); the very first load uses the plain URL.
+const BG_LIB_URL = "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm";
+let bgLib = null;
+let bgLibTries = 0;
+async function loadBgLib() {
+  if (bgLib) return bgLib;
+  bgLib = await withNetworkRetry(() => {
+    const n = bgLibTries++;
+    return import(/* webpackIgnore: true */ n ? `${BG_LIB_URL}?r=${n}` : BG_LIB_URL);
+  });
+  return bgLib;
+}
+
 export default function BackgroundRemover() {
   const [items, setItems] = useState([]); // { id, name, originalUrl, cutBlob, cutUrl, status }
   const [busy, setBusy] = useState(false);
@@ -83,6 +121,7 @@ export default function BackgroundRemover() {
   const [outFormat, setOutFormat] = useState("png");
   // const [mode, setMode]           = useState('quality');
   const [error, setError] = useState("");
+  const [modelError, setModelError] = useState(false); // AI model / library could not be downloaded
   const [mode, setMode] = useState("fast");
   const itemsRef = useRef([]);
   itemsRef.current = items;
@@ -146,25 +185,31 @@ export default function BackgroundRemover() {
       status: "waiting",
     }));
     setItems(fresh);
+    await processItems(fresh);
+  };
+
+  // Runs the AI on the given items. Also used by "Try again", so the same photos are reused.
+  const processItems = async (list) => {
+    setError("");
+    setModelError(false);
+    setBusy(true);
 
     let removeBackground;
     try {
       // heavy library: loaded only when the user actually uses the tool
-      ({ removeBackground } = await import(
-        /* webpackIgnore: true */
-        "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm"
-      ));
+      ({ removeBackground } = await loadBgLib());
     } catch (err) {
       console.error(err);
-      setError(
-        "Could not load the background remover. Please refresh the page and try again.",
-      );
+      list.forEach((it) => patchItem(it.id, { status: "netError" }));
+      if (isNetworkError(err)) setModelError(true);
+      else setError("Could not load the background remover. Please refresh the page and try again.");
       setBusy(false);
       return;
     }
 
     // process one by one (parallel runs crash low-memory phones)
-    for (const it of fresh) {
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i];
       patchItem(it.id, { status: "processing" });
       try {
         let input = it.file;
@@ -192,12 +237,14 @@ export default function BackgroundRemover() {
             },
           });
 
-        let blob;
-        try {
-          blob = await run("gpu"); // pehle GPU try karo
-        } catch (e) {
-          blob = await run("cpu"); // na chale to CPU par chalao
-        }
+        const blob = await withNetworkRetry(async () => {
+          try {
+            return await run("gpu"); // pehle GPU try karo
+          } catch (e) {
+            if (isNetworkError(e)) throw e; // model files did not download: retry, not CPU
+            return await run("cpu"); // na chale to CPU par chalao
+          }
+        });
 
         setModelPct(null);
         patchItem(it.id, {
@@ -208,10 +255,21 @@ export default function BackgroundRemover() {
       } catch (err) {
         console.error("Background removal failed", err);
         setModelPct(null);
-        patchItem(it.id, { status: "error" });
+        if (isNetworkError(err)) {
+          // the model could not be downloaded: this photo and the rest wait for "Try again"
+          list.slice(i).forEach((rest) => patchItem(rest.id, { status: "netError" }));
+          setModelError(true);
+          break;
+        }
+        patchItem(it.id, { status: "error" }); // a real problem with this photo
       }
     }
     setBusy(false);
+  };
+
+  const retryModel = () => {
+    const pendingItems = itemsRef.current.filter((it) => it.status === "netError");
+    if (pendingItems.length) processItems(pendingItems);
   };
 
   // ── build final file (applies chosen background + format) ──
@@ -632,6 +690,17 @@ export default function BackgroundRemover() {
                 </p>
               )}
 
+              {modelError && !busy && (
+                <div className="text-center mt-6" role="alert">
+                  <p className="text-sm mb-3" style={{ color: "#DC2626" }}>
+                    {MODEL_ERROR}
+                  </p>
+                  <button type="button" onClick={retryModel} className="br-dl-btn justify-center">
+                    Try again
+                  </button>
+                </div>
+              )}
+
               {/* Model download progress (first use only) */}
               {busy && modelPct !== null && modelPct < 100 && (
                 <div className="mt-6 text-center">
@@ -717,6 +786,16 @@ export default function BackgroundRemover() {
                                     {item.status === "waiting"
                                       ? "Waiting…"
                                       : "Removing background…"}
+                                  </span>
+                                </div>
+                              )}
+                              {item.status === "netError" && (
+                                <div className="br-overlay">
+                                  <span
+                                    className="text-xs font-semibold px-3 text-center"
+                                    style={{ color: "#DC2626" }}
+                                  >
+                                    AI model not downloaded yet.
                                   </span>
                                 </div>
                               )}
